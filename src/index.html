@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#152137"><title>零域战姬 · 双星天塔｜ZERO DIVISION</title>
+<style>/* CSS */</style></head>
+<body>
+<main id="menu">
+  <div id="splash"></div><div class="wash"></div><div class="graph"></div>
+  <div id="motes"></div>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 88 82" fill="currentColor" aria-hidden="true"><path d="M4 32 18 8h61L27 61h28l-7 12H1l53-54H23l-7 13Z"/><path fill="var(--blue)" d="m31 53 20-33h-9l-25 33zM84 13 71 40l-8-2-3-8zM49 79l10-30-22 2 24-10 4-14 4 13 17 2-18 5z"/></svg>
+      <div><strong>零域战姬</strong><small>ZERO DIVISION</small></div>
+    </div>
+    <nav>
+      <button id="towerBtn" title="搭档专属终式 · 三十层爬塔"><i data-i="trophy"></i><b>双星天塔</b></button>
+      <button id="relayBtn" title="今日挑战 · 自由组队"><i data-i="swap"></i><b>双星接力</b></button>
+      <button id="lab" aria-label="核心强化"><i data-i="gem"></i><b id="coins">0</b><span>核心强化</span><i data-i="up"></i></button>
+      <button id="archive" aria-label="作战记录" title="作战记录"><i data-i="trophy"></i></button>
+      <button class="sound" aria-label="声音"></button>
+      <button id="help" aria-label="作战指南" title="作战指南"><i data-i="help"></i></button>
+      <button class="full" aria-label="全屏"></button>
+    </nav>
+  </header>
+  <article id="bio"></article>
+  <div id="outfit">
+    <button id="pathBtn" title="专属进化 · 技能融合 · 回响 · 冠冕试炼"><i data-i="star"></i>流派进化</button>
+    <button id="gearBtn"><i data-i="gear"></i>装备库</button>
+    <button id="signBtn"><i data-i="chip"></i>初始词条</button>
+    <button id="taskBtn"><i data-i="badge"></i>成就</button>
+    <button id="journeyBtn"><i data-i="map"></i>三境远征</button>
+    <button id="rushBtn"><i data-i="fury"></i>首领连战</button>
+  </div>
+  <div id="deck"></div>
+  <div id="launch">
+    <button id="teamBtn" aria-label="双人编队" title="选择搭档 · 搭档进化 · 合击图谱 · 专属装备 · 演武场"><i data-i="swap"></i><b>双人编队</b></button>
+    <button id="mapBtn" title="切换战区"></button>
+    <div class="deployModes"><button id="mode" title="切换标准或超载难度"><b id="tier">标准</b><i data-i="swap"></i></button>
+      <button id="trial" title="满配试用，直接进入无尽模式，不记录战绩"><i data-i="infinity"></i>无尽试炼</button></div>
+    <button id="start"><span></span><strong>开始作战</strong><i data-i="go"></i></button>
+  </div>
+</main>
+<main id="battle" hidden>
+  <canvas id="field"></canvas><canvas id="fx"></canvas>
+  <div id="hud">
+    <section id="pilot">
+      <div id="hpface"></div>
+      <div class="vitals">
+        <div><b id="level"></b><strong id="health"></strong></div>
+        <div class="meter"><em id="life"></em></div>
+        <div class="meter xp"><em id="xp"></em></div>
+      </div>
+    </section>
+    <section id="time"><b id="clock"></b><span id="wave"></span></section>
+    <section id="mission"><b id="place"></b><span id="goal"></span><em id="climate"></em></section>
+    <div id="shield"></div>
+    <section id="boss" hidden><span>终焉主脑</span><div class="meter"><em></em></div><div id="twinBoss" hidden><span></span><div class="meter"><em></em></div></div></section>
+    <div id="autoNote" hidden></div>
+    <section id="topright"><span><i data-i="kill"></i><b id="kills"></b></span><button class="sound"></button><button id="pause" title="暂停 (Esc)" aria-label="暂停"><i data-i="pause"></i></button></section>
+    <div id="inventory"></div><div id="artHud" hidden></div>
+    <div id="pad"><span></span></div>
+    <div id="controls">
+      <button id="joint" hidden aria-label="释放合击"><div></div><b></b><span>合击<kbd>G</kbd></span></button>
+      <button id="tag" hidden aria-label="换人"><div></div><b></b><span>换人<kbd>F</kbd></span></button>
+      <button id="dash"><i data-i="haste"></i><b></b><span>冲刺<kbd>空格</kbd></span></button>
+      <button id="ult"><div></div><b></b><span>终结技<kbd>Q</kbd></span></button>
+    </div>
+    <section id="forgeLab" hidden><div><b></b><small></small></div><button id="labPattern"></button><button id="labTune">换流派</button><button id="labCompare">九式对比</button><button id="labBack">返回</button></section>
+    <section id="drillCard" hidden><div id="drillDots"></div><strong id="drillStep"></strong><span id="drillHelp"></span></section>
+    <div id="odeBadge" hidden></div><aside id="jointCall" hidden></aside><div id="teamCue" hidden></div>
+    <div id="coaching" hidden><div><b id="lessonName"></b><span id="lessonCue"></span></div><button id="lessonRate" aria-label="切换演示速度">1×</button><button id="takeOver">接手练习</button></div>
+    <div id="relayBar" hidden><div><strong></strong><span></span></div><section><i></i><em></em></section></div>
+    <div id="notice"></div><div id="combo"></div>
+    <div id="hint"></div>
+    <div id="cut"><div></div><strong></strong></div>
+  </div>
+</main>
+<div id="overlay" hidden><section id="box" role="dialog" aria-modal="true"></section></div>
+<div id="toast" hidden></div>
+<input type="file" accept="application/json,.json" id="readSave" hidden>
+<script>/* CODE */</script></body></html>

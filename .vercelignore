@@ -1,0 +1,15 @@
+tests/
+web-tests/
+实机截图/
+*.md
+*.zip
+*.png
+*.mp4
+assets/original/
+assets/*.md
+dist/
+.env*
+*.log
+*.key
+*.pem
+*.jsonl

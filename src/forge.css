@@ -1,0 +1,560 @@
+/* 双星共铸 */
+#box.teamRoom{display:flex;flex-direction:column;overflow:hidden}
+.teamRoom .expTop{flex:none;gap:1.6rem}
+.teamRoom .expTabs{margin-inline:1.5rem}
+.teamRoom .expTabs .tab{gap:.56rem;padding-inline:.86rem}
+.teamRoom #rsBody{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:.38rem;min-width:0;touch-action:pan-y}
+.armIcon{display:inline-block;flex:none;width:6.3rem;aspect-ratio:1;background:var(--regalia) var(--gx) var(--gy)/400% 400% no-repeat;border-radius:.62rem;box-shadow:inset 0 0 0 .12rem color-mix(in srgb,var(--tone) 50%,transparent),0 .45rem .96rem #06132d85}
+.duoLinks,.forgeFoot,.forgeTop,.chartTitle,.forgeLine,.comboForms label,.slotPick,.workTabs,.armCard>div,.armActs,.teamEntry,.tuneBar,.forgeLoot,.forgeLoot span,.forgeLoot b,.tuneStyles,.tuneStyles button{display:flex;align-items:center;gap:1.18rem}
+.duoLinks{margin-top:1.05rem}
+.duoLinks button,.forgeTop,.slotPick,.armCard,.forgeLine,.armGrid button,.duoChips button,.teamEntry,.tuneBar{background:linear-gradient(121deg,#24385b,#152749);border:1px solid #88b6f947;border-radius:.83rem;color:#fff}
+.duoLinks button{flex:1;min-width:0;text-align:left;padding:.56rem 1.35rem;gap:.82rem;transition:background .2s}
+.duoLinks button:first-child{background:linear-gradient(116deg,#292957,#24375f);border-color:#b395ff80}
+.duoLinks button:hover{border-color:#ffe497}
+.duoLinks :is(.artIcon,.armIcon){width:4.18rem;border-radius:.53rem}
+.duoLinks button>svg{margin-left:auto;color:#9fd2ff}
+.duoLinks span,.forgeTop>div,.tuneBar>div,.teamEntry>span,.slotPick>span{display:flex;flex-direction:column;gap:.12rem;text-align:left}
+.duoLinks button span{flex-direction:row;align-items:center;gap:1.7rem}
+.duoLinks b{font-size:1.63rem;color:#fff0ae}
+.duoLinks small{font-size:1.52rem;color:#b4d4f8}
+.forgeTop{padding:1.2rem 1.6rem;margin:0 0 1.5rem;gap:1.62rem;background:linear-gradient(105deg,#213665,#312854 72%,#292648)}
+.forgeTop .bondArt{width:6.32rem}
+.forgeTop>div{margin-right:auto;min-width:0;gap:.24rem}
+.forgeTop b,.forgeLine h3,.armCard h3{font-size:2.24rem;color:#fff}
+.forgeTop small,.slotPick small,.tuneBar small,.teamEntry small{font-size:1.56rem;color:#bdd8f4;font-weight:550}
+.forgeBtn,.forgeFoot button,.armActs button,.workTabs button,.tuneStyles button,#forgeLab button{display:flex;gap:.69rem;align-items:center;justify-content:center;white-space:nowrap;min-height:4.65rem;background:#263e64;border-radius:.59rem;color:#f2f8ff;border:1px solid #7caae26b;padding:.76rem 1.7rem;font-weight:800;font-size:1.72rem}
+.forgeBtn,.forgeFoot #forgeLabGo{border-color:#bc9afa87;background:linear-gradient(110deg,#54358e,#2b4c92)}
+.forgeFoot{justify-content:space-between;padding:1.21rem 0 .1rem;margin-top:1.48rem;border-top:1px solid #729ad046;position:sticky;bottom:0;z-index:4;background:linear-gradient(108deg,#142746,#0f1b37)}
+.forgeFoot>div{margin-right:auto;font-size:1.55rem;color:#c4dcf6}
+.forgeFoot b,.chartTitle strong,.setNote b,.armCard p b,#box .forgeChoice b,.forgeLine.focus h3{color:#ffe68e}
+.forgeFoot button{padding-inline:2.37rem;font-size:1.88rem;min-height:5.48rem}
+.chartLayout{display:grid;grid-template-columns:1.12fr 1fr;gap:2rem}
+.chartTitle{height:4.57rem;font-size:1.63rem;color:#afcce8;padding:0 .41rem 1rem}
+.chartTitle b{font-size:2.12rem;color:#fff}
+.chartTitle strong{margin-left:auto}
+.recipeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.recipeGrid button{position:relative;display:grid;justify-items:center;gap:.21rem;background:linear-gradient(147deg,#243453,#132441);border:1px solid #7694c35c;min-height:14.23rem;border-radius:.82rem;padding:.76rem .3rem;color:#fff}
+.recipeGrid button::before{content:'';position:absolute;top:0;inset-inline:25%;height:.23rem;background:linear-gradient(90deg,transparent,#75efff00,transparent)}
+.recipeGrid button[aria-pressed=true]::before{background:linear-gradient(90deg,transparent,#89efff,transparent)}
+.recipeGrid button.gold{--c:#ffde7b;background:linear-gradient(117deg,#524334,#3b2f45);border-color:#ffe89e96}
+.recipeGrid b{font-size:1.96rem}
+.recipeGrid button small{color:#adc8e8;font-size:1.4rem}
+.recipeGrid .gold small{color:#ffe585}
+.recipeGrid .half small{color:#7febff}
+.recipeGrid span,.forgeLine>div:first-child{display:flex;align-items:center}
+.recipeGrid .artIcon{width:6rem;transform:rotate(-6deg);border-radius:.63rem}
+.recipeGrid .artIcon+.artIcon,.forgeLine .artIcon+.artIcon{margin-left:-1rem;transform:translateY(.18rem) rotate(7deg)}
+.formulaDetail{display:flex;flex-direction:column;gap:1.2rem}
+.comboForms,.tuneLines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.comboForms label{gap:.7rem;min-width:0;background:#0e1b35b3;border-radius:.72rem;padding:.71rem .91rem;border:1px solid #7092bb4f;color:var(--tone);font-size:1.66rem;font-weight:900}
+.comboForms label span{min-width:0;flex:1}
+.comboForms .artIcon{width:4.57rem;border-radius:.54rem}
+.comboForms select{display:block;background:#1d3353;color:white;font-size:1.53rem;font-weight:650;width:100%;min-width:0;margin-top:.34rem;border:1px solid #9dbae856;border-radius:.45rem;padding:.47rem;cursor:pointer}
+.forgeLine{flex:1;padding:1.35rem 1.62rem;gap:2.37rem}
+.forgeLine.focus{background:linear-gradient(113deg,#343062,#1f3052);border-color:#a598ed9c}
+.forgeLine small,.armCard small{font-size:1.51rem;font-weight:720;color:var(--tone)}
+.forgeLine .artIcon{width:6.17rem;transform:rotate(-7deg)}
+#rsBody .forgeLine h3,.forgeLine h3,#rsBody .armCard h3{font-size:2.56rem;line-height:1.25;margin:.28rem 0}
+#box .forgeLine p,.forgeLine p,#box .armCard p,#tuneDialog p{font-size:1.58rem;line-height:1.5;color:#d6e9ff;margin:.44rem 0 0;text-align:left}
+.pageGuide,.setNote,.workTabs>span{color:#acc8e7;font-size:1.53rem;font-weight:500;line-height:1.55}
+.pageGuide{padding:.36rem .3rem}
+.pageGuide b{color:#9aeaff}
+.oreValue{font-size:1.71rem;color:#ffeca5;display:flex;align-items:center;gap:.67rem;white-space:nowrap}
+.oreValue b{font:900 2.54rem var(--digit);color:#ffe37f}
+.slotBar,.armGrid,.duoChips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.06rem}
+.slotPick{padding:.87rem 1.19rem;text-align:left}
+.slotPick b{font-size:2rem}
+.slotPick .armIcon,.slotPick>i:not(.armIcon){width:5.22rem}
+.slotPick>i:not(.armIcon){aspect-ratio:1;display:grid;place-items:center;color:#9ff3ff;font-size:2.85rem;background:#14275a;border-radius:.5rem;border:1px solid #a1e8ff65}
+.setNote{margin:1rem 0;padding:.69rem 1.28rem;background:#dfba6a10;border-radius:.49rem;color:#eadaba}
+.workTabs{margin:1.14rem 0}
+.workTabs button{min-height:4.11rem}
+.workTabs>span{margin-left:auto}
+.armLayout{display:grid;grid-template-columns:1.8fr 1fr;gap:1.41rem}
+.armGrid{grid-template-columns:repeat(8,minmax(0,1fr));gap:.82rem}
+.armGrid button{position:relative;padding:.96rem .15rem .61rem;display:grid;justify-items:center;gap:.51rem;align-content:center}
+.armGrid .armIcon{width:84%;border-radius:.52rem}
+.armGrid small{font-size:1.39rem;font-weight:650;letter-spacing:-.02em}
+.armGrid button.absent{color:#a3bdd9}
+.armGrid .absent .armIcon{filter:saturate(.68) brightness(.76)}
+.armGrid em{display:flex;align-items:center;justify-content:center;position:absolute;top:.16rem;right:.16rem;background:#131d3fea;color:#ffed9e;border-radius:.33rem;min-width:2.12rem;padding:.21rem .43rem;font-style:normal;font-size:1.23rem;font-weight:800}
+.armGrid em svg{color:#cfdaea}
+.armCard{display:flex;flex-direction:column;padding:1.55rem;gap:.54rem;background:radial-gradient(ellipse at 0 0,#45557b,#152846 77%)}
+.armCard .armIcon{width:6.8rem}
+#box .armCard p.armNext{color:#8ee5d3}
+.armCard .armActs{margin-top:auto;padding-top:1.04rem}
+.armActs button{flex:auto;min-height:4.7rem;padding:.68rem 1.04rem}
+.armActs button:disabled{filter:grayscale(50%);opacity:.61}
+.armActs #buyDuo{color:#ffedb7;background:#674529;border-color:#ffc3647f}
+.duoChips{gap:.93rem}
+.duoChips button{flex-direction:column;align-items:flex-start;gap:.4rem;text-align:left;padding:.88rem 1.34rem}
+.duoChips b{font-size:1.77rem;color:#d6ebff;display:flex;gap:.67rem;align-items:center;width:100%}
+.duoChips b svg{color:#90e5ff}
+.duoChips small{margin-left:auto;color:#ffdd76;font-size:1.27rem}
+.duoChips span{color:#bfd3e9;line-height:1.38;font-size:1.48rem}
+/* In-run cards and collision-free cast readouts */
+.teamEntry,.tuneBar{margin:1rem 0 1.42rem;width:100%;padding:1.01rem 1.63rem;gap:1.34rem;font-size:1.82rem}
+.teamEntry span,.tuneBar div{margin-right:auto}
+.teamEntry strong{font-size:1.76rem;color:#ffe79d;display:flex;align-items:center;white-space:nowrap;gap:.48rem}
+.teamEntry .bondArt,.tuneBar .artIcon{width:5.35rem;border-radius:.6rem}
+.teamEntry>svg{font-size:2.9rem;color:#90f5ff}
+.teamEntry:hover,.tuneBar button:hover{border-color:#ffe68b}
+.tuneBar{background:linear-gradient(113deg,#2d2d57,#19294e);border-color:#a087f566;gap:.86rem}
+.tuneBar .artIcon+.artIcon{margin-left:-1.13rem;margin-right:.69rem}
+.tuneBar b,.forgeLoot b{color:#ffe487}
+.tuneWait{text-align:center;color:#ffe29a}
+.tuneStyles{margin:1.53rem 0}
+.tuneStyles button{flex:1;padding:.57rem}
+.tuneStyles button[aria-pressed=true]{border-color:#ffe072;color:#ffe072;background:#4d3924}
+.tuneStyles .bondArt{width:4.5rem}
+#tuneDialog{width:89rem;max-width:94vw}
+#tuneDialog .comboForms{margin:1.5rem 0}
+#tuneDialog .forgeLine{gap:1.64rem;padding:1.25rem}
+#tuneDialog .forgeLine .artIcon{width:4.91rem}
+#tuneDialog .forgeLine p{line-height:1.48}
+#tuneDialog .actions{margin-top:1.53rem}
+#box.surge .tuneBar{margin:.68rem 0;padding:.47rem 1.4rem}
+#box.surge .tuneBar>div{flex-direction:row;gap:1.41rem;align-items:center}
+#box.surge .tuneBar .artIcon{width:3.71rem}
+#box.surge .tuneBar .forgeBtn{font-size:1.55rem;min-height:3.55rem;padding:.45rem 1rem}
+.forgeChoice{display:flex;flex-direction:column;margin:.79rem 0;padding:.68rem .82rem;background:#081c3491;border:1px solid #98c3ee3d;border-radius:.47rem;font-size:1.43rem;color:#c7e1fd;line-height:1.52;text-align:left}
+.forgeChoice b{font-size:1.55rem}
+#box.duoPick .chooseArt{gap:1.03rem}
+#box.duoPick .chooseArt>.artIcon{width:9.37rem}
+#box.duoPick .chooseArt p{margin:.51rem 0}
+.forgeLoot{flex-wrap:wrap;justify-content:center;gap:.78rem 1.51rem;font-size:1.55rem;margin:.9rem 0;color:#ffefd0}
+.forgeLoot span,.forgeLoot b{gap:.54rem}
+.forgeLoot .armIcon{width:3.94rem}
+#jointCall.forged{grid-template-columns:1fr 21.2rem 1fr;background:linear-gradient(90deg,transparent,#392066 28%,#15396b 69%,transparent)}
+#jointCall.answer{background:linear-gradient(90deg,transparent,#562958 24%,#69375d 70%,transparent);border-color:#ffe485}
+#jointCall.forged small{font-size:1.37rem;letter-spacing:.01em}
+#jointCall.answer small{color:#ffefbb}
+#jointCall.answer b{color:white;text-shadow:0 0 1.2rem #ff8840}
+#joint .jointArts{width:100%;height:100%;position:relative;display:block;background:#bdecff}
+#joint .jointArts .artIcon{position:absolute;width:100%;top:0;left:0;border-radius:0;box-shadow:none;clip-path:polygon(0 0,100% 0,0 100%)}
+#joint .jointArts .artIcon+.artIcon{clip-path:polygon(100% 3%,100% 100%,3% 100%)}
+#joint:not(.ready) .jointArts{opacity:.46}
+#controls #joint.respond{outline:.23rem solid #ffe27d;outline-offset:.24rem;filter:drop-shadow(0 0 .83rem #f48a33);--c:#ffcb40}
+#battle.testing :is(#notice,#mission,#inventory,#artHud,#combo,#autoNote,#shield,#topright>span,#time,#xpbar){display:none!important}
+#forgeLab{pointer-events:auto;position:absolute;top:3rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.1rem;padding:.96rem 1.32rem;min-width:65rem;color:#fff;border:1px solid #8db3df91;border-radius:.86rem;background:linear-gradient(116deg,#162548ee,#312455ef);box-shadow:0 .6rem 1rem #0a18394d}
+#forgeLab>div{margin-right:auto;display:grid;gap:.3rem}
+#forgeLab b{color:#fff1a9;font-size:1.76rem}
+#forgeLab small{font-size:1.39rem;color:#cadeff}
+#forgeLab button{padding:.81rem 1.24rem;background:#283565cc}
+#forgeLab #labTune{background:#085a85;border-color:#62d9f7b8}
+@media(min-aspect-ratio:1001/1000){
+ .teamRoom.teamTab0 .teamGo{margin-top:1rem;padding-top:1.01rem}
+ .teamRoom.teamTab0 .bandPlay{margin-top:.93rem}
+ .teamRoom.teamTab0 .bandRecord{margin-top:.92rem;padding-top:.92rem}
+}
+@media(max-aspect-ratio:1/1){
+ #box.teamRoom{max-height:95dvh}
+ .teamRoom .expTabs{margin-inline:0}
+ .teamRoom .expTabs .tab{padding:.44rem .15rem;gap:0;font-size:1.77rem}
+ .teamRoom .expTabs .tab svg{display:none}
+ .duoLinks{gap:.76rem;margin-top:.79rem}
+ .duoLinks button{gap:.45rem;padding:.64rem .6rem;justify-content:center}
+ .duoLinks button span{flex-direction:column;align-items:flex-start;gap:.08rem}
+ .duoLinks b{font-size:1.49rem}
+ .duoLinks small{font-size:1.36rem}
+ .duoLinks button>svg{display:none}
+ .duoLinks :is(.artIcon,.armIcon){width:3.91rem}
+ .duoLinks :is(.artIcon,.armIcon)+i{margin-left:-1.85rem;margin-right:.42rem}
+ .forgeTop{padding:.95rem 1.04rem;gap:1rem;margin:0 0 1rem}
+ .forgeTop b{font-size:1.91rem}
+ .forgeTop small{font-size:1.57rem}
+ .forgeTop .bondArt{width:5.09rem}
+ .forgeTop .forgeBtn{font-size:1.53rem;min-height:5rem;padding:.73rem}
+ .forgeTop .forgeBtn svg{display:none}
+ .chartLayout,.tuneLines,.armLayout{grid-template-columns:1fr;gap:1.18rem}
+ .recipeGrid{gap:.68rem}
+ .recipeGrid button{min-height:11.14rem;padding:.62rem .32rem}
+ .recipeGrid .artIcon{width:4.74rem}
+ .recipeGrid b{font-size:1.85rem}
+ .recipeGrid button small{font-size:1.42rem}
+ .chartTitle{height:4.1rem;font-size:1.53rem}
+ .chartTitle b{font-size:1.87rem}
+ .comboForms{gap:.73rem}
+ .comboForms .artIcon{width:4.06rem}
+ .comboForms label{padding:.74rem .7rem .79rem;gap:.71rem}
+ .comboForms label span{font-size:1.73rem}
+ .comboForms select{padding:.56rem .19rem;height:4.23rem;font-size:1.63rem}
+ .formulaDetail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+ .formulaDetail .comboForms,.formulaDetail .pageGuide{grid-column:1/-1}
+ .formulaDetail .forgeLine{padding:1rem 1.13rem;align-items:flex-start}
+ .formulaDetail .forgeLine>div:first-child{display:none}
+ #rsBody .forgeLine h3{font-size:2.32rem}
+ #box .forgeLine p,#tuneDialog .forgeLine p{font-size:1.5rem}
+ .slotBar{gap:.59rem}
+ .slotBar .slotPick{padding:.59rem .22rem;gap:.47rem;flex-direction:column}
+ .slotPick span{text-align:center}
+ .slotPick small{font-size:1.38rem}
+ .slotPick b{font-size:1.63rem}
+ .slotPick .armIcon,.slotPick>i:not(.armIcon){width:4.38rem}
+ .workTabs{flex-wrap:wrap;gap:.66rem;margin:.83rem 0}
+ .workTabs button{flex:1;min-height:4.85rem;padding:.63rem}
+ .workTabs>span{width:100%}
+ .armGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.66rem}
+ .armGrid button{padding:.61rem .12rem .45rem;gap:.37rem}
+ .armGrid .armIcon{width:5.62rem}
+ .armGrid small{font-size:1.52rem}
+ .armCard{gap:.3rem;padding:1rem 1.23rem}
+ .armCard .armIcon{width:5.34rem}
+ #rsBody .armCard h3{font-size:2.13rem}
+ #box .armCard p{font-size:1.61rem;line-height:1.4}
+ .duoChips{grid-template-columns:repeat(2,minmax(0,1fr));gap:.67rem}
+ .duoChips button{padding:1.09rem;gap:.48rem}
+ .duoChips b{font-size:1.97rem}
+ .duoChips span{font-size:1.62rem}
+ .setNote,.pageGuide{font-size:1.6rem}
+ .oreValue{font-size:1.45rem;gap:.39rem}
+ .oreValue b{font-size:2.31rem}
+ .forgeFoot{gap:.8rem;flex-wrap:wrap;justify-content:center;padding:.87rem 0 .4rem;margin-top:1.04rem}
+ .forgeFoot>div{width:100%;text-align:center;font-size:1.59rem}
+ .forgeFoot button{padding:.72rem .62rem;font-size:1.83rem;min-height:5.36rem;flex:1}
+ #tuneDialog{padding:2rem}
+ .tuneStyles button{padding:.75rem .39rem}
+ .tuneStyles .bondArt{width:3.81rem}
+ #tuneDialog p{font-size:1.75rem}
+ .tuneBar,.teamEntry{padding:.87rem 1rem;gap:.87rem;font-size:1.73rem}
+ .tuneBar .forgeBtn,.teamEntry strong{padding:.64rem 1rem;font-size:1.61rem;gap:.41rem}
+ .tuneBar small,.teamEntry small{font-size:1.49rem}
+ #box.surge .tuneBar>div{flex-direction:column;align-items:flex-start;gap:0}
+ #box.surge .tuneBar .forgeBtn{min-height:4.56rem}
+ #box.duoPick .chooseArt{gap:.74rem 1rem}
+ #box.duoPick .chooseArt>.artIcon{width:7rem}
+ .forgeChoice{font-size:1.51rem;line-height:1.43;padding:.28rem .74rem}
+ .forgeLoot{font-size:1.64rem}
+ #forgeLab{top:12rem;min-width:0;width:94vw;flex-wrap:wrap;gap:.69rem;justify-content:space-between}
+ #forgeLab>div{width:100%}
+ #forgeLab b{font-size:1.88rem}
+ #forgeLab small{font-size:1.61rem}
+ #forgeLab button{flex:1;font-size:1.83rem;padding:.73rem .64rem}
+ #jointCall.forged{grid-template-columns:1fr 20rem 1fr}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .forgeBtn,.forgeFoot button,.workTabs button,.teamRoom .expTabs .tab{font-size:1.94rem;min-height:5.34rem}
+ .teamRoom .expTabs .tab .ico{display:none}
+ .forgeFoot>div,.forgeTop small,.chartTitle,.pageGuide,.setNote,.duoChips span,.armGrid small{font-size:1.81rem}
+ .armGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .armGrid .armIcon{width:6rem}
+ .armGrid button{display:flex;flex-direction:row;gap:.6rem;justify-content:center}
+ .armCard{justify-content:space-around}
+ .armGrid em{font-size:1.53rem}
+ .duoChips b{font-size:2rem}
+ #forgeLab{top:10rem}
+}
+#controls #joint .jointArts{top:0;left:0}
+#controls #joint .jointArts .artIcon{background-size:405% 405%}
+#controls #joint.ready .jointArts{animation:duoPulse 1.42s infinite}
+#controls #joint.ready .jointArts .artIcon{filter:brightness(1.25) saturate(1.06)}
+.teamGo{position:sticky;bottom:-.1rem;background:#101e39;z-index:3}
+#rsBody{scroll-padding-bottom:8.7rem}
+@media(min-aspect-ratio:1001/1000){
+ .teamRoom.teamTab0 .teamGo{padding:.67rem 0 .15rem;margin-top:.59rem}
+ .teamRoom.teamTab0 .bandRecord{margin-top:.61rem;padding-top:.48rem}
+ .teamRoom.teamTab0 .bandPlay{margin-top:.63rem}
+ .teamRoom .duoLinks{margin-top:.6rem}
+ .teamRoom .duoLinks button{padding-block:.34rem}
+ .teamRoom .bandCover{padding-block:.33rem .48rem}
+ .teamRoom .bandInfo{padding-block:.41rem}
+ .teamRoom .bandInfo .bondArt{width:7.17rem}
+ #box .bandInfo p{min-height:3.43rem}
+ .teamRoom .bandMarks{margin-top:.45rem}
+ .teamRoom .bandSelect{padding-top:.66rem}
+ .teamRoom .bandHint{margin-bottom:.54rem}
+ .teamRoom .bandHint button{min-height:3.74rem}
+ .teamRoom .bandTactic{margin-top:.18rem}
+ .duoChips button{gap:.27rem;padding:.57rem 1rem}
+ .teamTab4 .forgeTop,.teamTab3 .forgeTop{padding-block:.79rem;margin-bottom:1rem}
+ .teamTab4 .workTabs{margin-block:.81rem}
+ .setNote{padding-block:.51rem;margin-block:.72rem}
+ .slotPick{padding-block:.67rem}
+ .teamTab4 .forgeFoot,.teamTab3 .forgeFoot{margin-top:1rem;padding-top:1rem}
+ .recipeGrid button{min-height:13.46rem}
+ .formulaDetail{gap:1.01rem}
+ .formulaDetail .forgeLine{padding-block:1.03rem}
+ #box.roads,#box.rush{padding-block:1.51rem}
+ #box.roads{width:98rem}
+ #box.roads .panelTitle,#box.rush .panelTitle{margin:0 0 .92rem}
+ .roads .course{margin-bottom:.54rem}
+ .roads .course>div{padding-block:.52rem}
+ .roads .fork{margin-block:.96rem}
+ .roads .teamEntry,.roads .tuneBar,.rush .teamEntry{margin:.72rem 0 1rem;padding-block:.61rem}
+ .roads .roadPhoto{min-height:13.9rem;padding:1.24rem 1.64rem}
+ .roads .roadPhoto b{padding:.42rem 1rem;top:1rem}
+ .roads .roadPhoto span{font-size:2.97rem;margin-top:.12rem}
+ .roads .roadGift{padding:.91rem 1.7rem .37rem}
+ .roads .roadGift>div{margin-block:.56rem;padding-top:.61rem}
+ .roads .roadGift strong{margin-bottom:.28rem}
+ #box.roads .roadGift p{min-height:3.63rem;line-height:1.38}
+ .roads .roadBottom{padding:.67rem 1.5rem}
+ .roads .actions,.rush .actions{margin-top:1.4rem}
+ #box.roads>p{font-size:1.64rem;line-height:1.45}
+}
+@media(max-aspect-ratio:1/1){
+ #rsBody{scroll-padding-bottom:12rem}
+ .teamRoom .teamGo{padding-bottom:.41rem}
+ .teamRoom.teamTab4 .armLayout{gap:.7rem}
+ .armCard{padding:.8rem 1.12rem}
+ .armGrid .armIcon{width:5.15rem}
+ .armGrid button{padding:.32rem .12rem;gap:.21rem}
+ .armCard .armActs{padding-top:.63rem}
+ .armCard .armActs button{min-height:5.28rem}
+ .teamTab4 .slotPick{padding-block:.44rem}
+ .teamTab4 .workTabs{margin-block:.63rem}
+ .teamTab4 .setNote{margin-block:.76rem;padding:.51rem 1.17rem}
+ .teamTab4 .armCard p{margin-top:.11rem}
+ .teamTab4 .armCard>div:first-child{padding:0}
+ .teamTab4 .armCard>div:first-child>div{display:flex;align-items:center;gap:.98rem;flex-direction:row-reverse}
+ .teamTab4 .armCard .armIcon{width:4.43rem}
+ .teamTab4 .forgeTop,.teamTab4 .forgeFoot{padding-block:.72rem}
+ .teamTab4 .forgeFoot{margin-top:.72rem}
+ .teamTab4 .forgeFoot>div{font-size:1.45rem}
+ .teamTab4 .workTabs span{font-size:1.46rem}
+}
+/* Optional eight-boss variant */
+#octaveStart,.wardNext,.octaveCells button{display:flex;align-items:center;justify-content:center;border-radius:.66rem;color:#fff1cc;background:linear-gradient(118deg,#483253,#352848 72%,#5b3347);border:1px solid #ffd47f77;font-weight:750}
+#octaveStart{width:100%;padding:1.11rem 1.5rem;margin-top:1.3rem;gap:1.42rem;text-align:left}
+#octaveStart>svg{color:#ffb667;font-size:3.2rem;flex:none}
+#octaveStart small{display:block;font-weight:550;font-size:1.47rem;color:#fae4dd;line-height:1.5;margin-top:.35rem}
+#octaveStart b{font-size:1.92rem;color:#ffdf92}
+#octaveStart strong{margin-left:auto;font-size:1.77rem;display:flex;align-items:center;gap:.69rem;white-space:nowrap}
+#octaveStart:hover{border-color:#ffcc63;filter:brightness(1.18)}
+.wardNext{font-size:1.61rem;padding:.73rem 1.1rem;margin:0 0 -.45rem}
+.octaveCells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.63rem;margin-top:.92rem}
+.octaveCells button{font-size:1.64rem;min-height:4.18rem;color:#e9eafe;background:#25375e;border-color:#7eafff63}
+.octaveCells button[aria-pressed=true]{background:#674834;border-color:#ffc865;color:#ffedaa}
+.octaveCells button:disabled{text-decoration:line-through;opacity:.49}
+#tuneDialog .octaveHint{color:#ffdd91;padding-top:.2rem}
+#tuneDialog #applyTune:disabled{filter:grayscale(1);opacity:.59}
+@media(min-aspect-ratio:1001/1000){
+ #box.rush:has(#octaveStart){width:88rem}
+ #box.rush:has(#octaveStart) .rushGrid{gap:.93rem;margin-bottom:1.25rem}
+ #box.rush:has(#octaveStart) .rushGrid>div{aspect-ratio:1.54}
+ #box.rush:has(#octaveStart) .actions{margin-top:1.22rem}
+ #box.levelup:has(.wardNext){padding-block:1.34rem}
+ #box.levelup:has(.wardNext) .panelTitle{margin-bottom:1rem}
+ #box.levelup:has(.wardNext) .actions{margin-top:1.6rem}
+ .teamRoom .duoChips button{padding-block:.35rem}
+}
+@media(max-aspect-ratio:1/1){
+ #octaveStart{padding:.89rem 1rem;gap:.59rem;margin-top:1rem}
+ #octaveStart :is(small,strong){font-size:1.63rem}
+ #octaveStart>svg{display:none}
+ .octaveCells button{font-size:1.77rem;min-height:4.82rem}
+ .teamTab4:has(.armGrid) .forgeTop small{display:none}
+ .teamTab4:has(.armGrid) .forgeTop .bondArt{width:4.07rem}
+ .teamTab4:has(.armGrid) .forgeTop{margin-bottom:.71rem}
+ .teamTab4:has(.armGrid) .workTabs span{display:none}
+ .teamTab4:has(.armGrid) .forgeFoot>div{line-height:1.24}
+ .teamTab4:has(.armGrid) .forgeFoot{gap:.54rem}
+ .teamTab4 .armGrid .armIcon{width:5.11rem}
+}
+
+/* Keep the angled reroll border and the first pair of shortcuts inside the sheet. */
+#box.levelup .actions{padding-right:.5rem}
+#box.levelup .tuneBar{margin-bottom:1.62rem}
+@media(max-aspect-ratio:1/1) and (max-height:740px), (min-aspect-ratio:51/100) and (max-aspect-ratio:1/1) {
+ .teamRoom.teamTab0 .relayFace{height:10.46rem}
+ .teamRoom.teamTab0 .bandCover{padding-block:.33rem .45rem}
+ .teamRoom.teamTab0 .bandInfo{padding-block:.52rem;row-gap:.51rem}
+ .teamRoom.teamTab0 .bandInfo>div:last-child{padding-top:.41rem}
+ .teamRoom.teamTab0 .bandInfo .bondArt{width:7.53rem}
+ .teamRoom.teamTab0 .bandPlay,.teamRoom.teamTab0 .duoLinks,.teamRoom.teamTab0 .bandInfo{margin-top:.65rem}
+ .teamRoom.teamTab0 .bandTactic{margin-top:.26rem}
+ .teamRoom.teamTab0 .bandHint{margin-bottom:.61rem}
+ .teamRoom.teamTab0 .bandSelect{padding-top:.45rem}
+}
+
+.armActs #testSet{background:linear-gradient(110deg,#4b387a,#34467e);border-color:#b69cf981}
+.armCard .armActs{gap:.72rem}
+.armCard .armActs button{padding-inline:.68rem;font-size:1.64rem}
+@media(max-aspect-ratio:1/1){
+ .armCard .armActs button{font-size:1.81rem}
+}
+
+.reprise{margin-top:1.4rem;background:#0e193077;border:1px solid #405978;border-radius:.72rem;padding:1.03rem 1.24rem}
+.reprise>div:first-child,.reprise button{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+.reprise>div:first-child>b{color:#ffdc82;font-size:1.84rem}
+.reprise button{background:#253d63;justify-content:center;border:1px solid #6b91b967;border-radius:.46rem;font-size:1.65rem;font-weight:750;padding:.82rem 1.1rem;min-height:4.5rem;color:#ddfaff}
+.reprise .strikeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.78rem;margin-top:1.1rem}
+.strikeGrid button{justify-content:start;text-align:left;background:#1c3155;padding:.85rem 1.1rem}
+.strikeGrid button:disabled{cursor:default;opacity:1}
+.strikeGrid small,.strikeGrid b{display:block;line-height:1.42}
+.strikeGrid small{font-size:1.42rem;color:#adccec;font-weight:500}
+.strikeGrid b{font-size:1.97rem;color:#fff1af}
+.strikeGrid .artIcon{flex:none;width:5.4rem}.strikeGrid .artIcon+.artIcon{margin-left:-1.28rem}
+.strikeGrid svg{margin-left:auto}
+#damageDialog .reprise p{margin:.95rem 0 0}
+@media(max-aspect-ratio:1/1){
+ .reprise .strikeGrid{grid-template-columns:100%}
+ .reprise button{font-size:1.71rem;min-height:5.25rem}
+ .strikeGrid small{font-size:1.65rem}
+ .strikeGrid .artIcon{width:7.2rem}
+}
+
+#boss.sealed>span{color:#e5d7ff}
+#boss.sealed>.meter{position:relative;border-color:#ab9aff}
+#boss.sealed>.meter:after{content:"";position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(-50deg,#8264d3d9 0 .66rem,#463c95dd .66rem 1.27rem);border-right:.29rem solid #f4daff}
+#controls #joint.sealed{--c:#9e96c4;outline:none;filter:none}
+#controls #joint.sealed b{font-size:1.79rem;color:#ffecfd;text-shadow:0 .13rem .42rem #08072a}
+#controls #joint.sealed .jointArts{opacity:.24}
+
+#forgeLab #labCompare{background:#493470;border-color:#ae94eb9a}
+#compareDialog{width:94rem;max-width:94vw}
+#compareDialog .panelTitle{margin-bottom:1.26rem}
+#compareDialog .dpsTabs{margin:.7rem 0}
+#compareDialog>p,#compareDialog section p{color:#bed3f2;font-size:1.59rem;line-height:1.45;margin:.64rem .14rem}
+.cmpGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-top:1.22rem}
+.cmpGrid button{min-width:0;display:flex;align-items:center;gap:.6rem;background:linear-gradient(90deg,#4cb2e9 0 var(--part),transparent var(--part)) bottom/100% .37rem no-repeat,linear-gradient(120deg,#283f65,#162845);border:1px solid #79b1dd4d;border-radius:.76rem;min-height:7.27rem;padding:.78rem .66rem 1.12rem;color:#fff}
+.cmpGrid button[aria-pressed=true]{outline:.24rem solid #ffdf69;outline-offset:-.13rem;background-color:#503573;box-shadow:inset 0 0 2.86rem #ffd23c4a}
+.cmpGrid button small{font:800 1.36rem var(--digit);color:#adc2ec}
+.cmpGrid button .artIcon{width:3.33rem;border-radius:.57rem}
+.cmpGrid button .artIcon+.artIcon{margin-left:-1.54rem;margin-top:1rem}
+.cmpGrid button>span{flex:1;display:grid;text-align:left;gap:.15rem}
+.cmpGrid button b{font-size:1.67rem;white-space:nowrap}
+.cmpGrid button em{color:#a9c3e6;font-size:1.43rem;font-style:normal;font-weight:580}
+.cmpGrid button strong{font:850 1.98rem var(--digit);color:#a7f5ff}
+.cmpGrid button:first-child :is(small,strong){color:#ffe17e}
+#compareDialog h3{font-size:2.19rem;color:#ffe191}
+#compareDialog section{padding:1.14rem 1.41rem 1rem;background:#0919369e;border-radius:.7rem;margin-top:1.22rem}
+.labNums{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:.75rem 0 0;border-top:.1rem solid #719bc958}
+.labNums small{color:#acbfe2;font-size:1.55rem}
+.labNums b{color:#fff;display:block;font:800 2.08rem var(--digit)}
+#compareDialog .actions{margin-top:1.31rem}
+@media(max-aspect-ratio:1/1){
+ #forgeLab button{padding-inline:.37rem;font-size:1.67rem}
+ #forgeLab button:last-child{flex:.71}
+ .cmpGrid{gap:.76rem}
+ .cmpGrid button{display:grid;grid-template-columns:1fr;justify-items:center;gap:.06rem;padding:.85rem .13rem 1.04rem;position:relative}
+ .cmpGrid button .artIcon{display:none}
+ .cmpGrid button small{position:absolute;right:.47rem;top:.27rem;font-size:1.15rem}
+ .cmpGrid button>span{text-align:center;padding-top:.49rem}
+ .cmpGrid button b{font-size:1.73rem}
+ .cmpGrid button strong{font-size:2.09rem}
+ #compareDialog>p,#compareDialog section p{font-size:1.65rem}
+ #compareDialog .actions button{padding:.85rem;min-width:0;flex:auto}
+ #compareDialog .actions{position:sticky;bottom:-1.51rem;padding:1rem .7rem 1.38rem;background:#112346}
+ .labNums small{font-size:1.43rem}.labNums b{font-size:1.88rem}
+}
+
+#compareDialog #watchForm{background:#3e366e;border-color:#aa94fa8c}
+@media(max-aspect-ratio:1/1){
+ #compareDialog .actions button{padding:.91rem .46rem;min-height:5.38rem;font-size:1.82rem}
+ #compareDialog .actions{gap:.81rem}
+ #compareDialog .actions .ico{display:none}
+}
+
+#endPicker{display:flex;align-items:center;text-align:left;padding:.64rem 1.22rem .64rem .8rem;border:1px solid #7487d88a;border-radius:.74rem;background:linear-gradient(100deg,#282852,#213253);gap:1rem;width:100%;line-height:1.37}
+.endMark{display:block;width:5rem;height:5rem;filter:drop-shadow(0 0 .71rem currentColor);flex:none}
+#endPicker span{display:grid;gap:.27rem;margin-right:auto}
+#endPicker b{font-size:1.77rem;color:#ffe4a1}
+#endPicker small{font-size:1.42rem;color:#c6ddfd}
+#endPicker strong{display:flex;align-items:center;gap:.56rem;white-space:nowrap;color:#9defff;font-size:1.68rem}
+#endPicker .ico{width:1.6rem;height:1.6rem}
+#endPicker:hover{border-color:#88eafa}
+#endDialog{width:85rem;max-width:94vw}
+#endDialog .panelTitle{margin-bottom:1.47rem}
+#endDialog p{font-size:1.64rem;line-height:1.6;color:#bad4f6;text-align:left;margin:.82rem 0}
+.endTrack,.endTrack>div,#endDialog section{display:flex;align-items:center;gap:1.4rem}
+.endTrack{justify-content:space-between;font-size:1.65rem;padding-bottom:1.39rem;color:#d5f4ff}
+.endTrack span{color:#b8d4f9}
+.endGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.12rem}
+.endGrid button{display:grid;justify-items:center;align-items:center;gap:.43rem;position:relative;background:radial-gradient(ellipse at 50% 7%,#324968,#101e37 96%);color:var(--end);padding:1.68rem 1rem 1.47rem;border:.19rem solid #a6bad932;border-radius:.84rem;transition:border-color .18s}
+.endGrid button[aria-pressed=true]{background:radial-gradient(ellipse at 50% 19%,color-mix(in srgb,var(--end) 24%,#202640),#142445);border-color:var(--end);box-shadow:inset 0 0 2.6rem #ffffff18}
+.endGrid button:hover{border-color:var(--end)}
+.endGrid strong{font-size:2.57rem}
+.endGrid span{font-size:1.74rem;color:#ecf8ff}
+.endGrid small{color:#bdd6ef;font-size:1.46rem;padding:.12rem 1.28rem;border-radius:2rem;background:#030f2588}
+.endGrid .endMark{width:8rem;height:8rem;margin-bottom:.32rem}
+#endDialog section{padding:1.42rem 1.79rem;margin:1.5rem 0 .97rem;background:#071934cc;border-left:.33rem solid var(--end);border-radius:.59rem}
+#endDialog section b{color:var(--end);font-size:2.26rem;white-space:nowrap}
+#endDialog section p{color:#eafaff;font-size:1.82rem;margin:0}
+#endDialog .actions{margin-top:1.44rem;padding-inline:.62rem}
+#endDialog .actions button{flex:1}
+#endDialog .actions button:disabled{background:#294465;color:#b8c5dd;border:1px solid #7394c76b;cursor:default;filter:none}
+#endTry{background:#403471;color:#efe9ff;border-color:#ab91f77e}
+@media(max-aspect-ratio:1/1){
+ #endDialog{padding:2.2rem 1.7rem}
+ .endGrid{gap:.58rem}
+ .endGrid button{padding:1rem .42rem}
+ .endGrid .endMark{width:6.8rem;height:6.8rem}
+ .endGrid strong{font-size:2.29rem}
+ .endGrid small{padding:.28rem .58rem}
+ .endTrack>div{flex-direction:column;gap:.19rem;align-items:flex-start}
+ .endTrack{gap:.36rem}
+ .endTrack span{font-size:1.52rem}
+ .endTrack .oreValue{font-size:1.62rem}
+ #endDialog .actions{gap:.86rem}
+ #endDialog .actions button{min-width:0;font-size:1.91rem;padding:.96rem .58rem}
+ #endDialog .actions .ico{display:none}
+ #endDialog section{padding:1.17rem 1.37rem;gap:1.17rem}
+ #endDialog p{font-size:1.69rem}
+ #endPicker .endMark{width:4.29rem;height:4.29rem}
+ #endPicker{padding:.73rem 1rem;gap:.82rem}
+ #endPicker strong{font-size:1.6rem}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #endDialog{width:98rem}
+ #endDialog .panelTitle{margin-bottom:.46rem}
+ #endDialog section{padding-block:.82rem;margin-top:1rem}
+ .endTrack{padding-bottom:.73rem}
+ .endGrid button{padding:.6rem}
+ .endGrid .endMark{width:6rem;height:6rem}
+}
+
+.tuneEnds{display:flex;align-items:center;gap:.81rem;margin-top:1.08rem}
+.tuneEnds strong{font-size:1.68rem;color:#cee3ff;white-space:nowrap}
+.tuneEnds button{border:1px solid #6795c570;background:#20385a;border-radius:.65rem;display:flex;flex:1;align-items:center;justify-content:center;gap:.67rem;font-size:1.73rem;font-weight:780;color:white;padding:.55rem}
+.tuneEnds button[aria-pressed=true]{border-color:var(--end);color:var(--end);background:#433751}
+.tuneEnds button:disabled{filter:grayscale(1);opacity:.45;cursor:default}
+.tuneEnds .endMark{width:3.72rem;height:3.72rem;filter:none}
+#tuneDialog .endDesc{color:#c1ebff}
+@media(max-aspect-ratio:1/1){
+ #tuneDialog:has(.tuneEnds){padding:1.62rem}
+ #tuneDialog:has(.tuneEnds) .panelTitle{margin-bottom:.61rem}
+ #tuneDialog:has(.tuneEnds) .comboForms,#tuneDialog:has(.tuneEnds) .tuneStyles{margin:.92rem 0}
+ #tuneDialog:has(.tuneEnds) .tuneLines{grid-template-columns:repeat(2,minmax(0,1fr));gap:.76rem}
+ #tuneDialog:has(.tuneEnds) .forgeLine>div:first-child{display:none}
+ #tuneDialog:has(.tuneEnds) .forgeLine{padding:.86rem}
+ #tuneDialog:has(.tuneEnds) .forgeLine p{font-size:1.49rem}
+ #tuneDialog:has(.tuneEnds) .forgeLine h3{font-size:2.21rem}
+ #tuneDialog:has(.tuneEnds) .actions{position:sticky;bottom:-1.66rem;background:#12253f;padding:.82rem 0 1.45rem;margin-top:.52rem}
+ .tuneEnds{gap:.51rem}
+ .tuneEnds strong{font-size:1.54rem}
+ .tuneEnds button{flex-direction:column;gap:.12rem;font-size:1.62rem}
+ .tuneEnds .endMark{width:3.25rem;height:3.25rem}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #tuneDialog:has(.tuneEnds) .actions{position:sticky;bottom:-1.81rem;background:#13253f;padding:1rem 0}
+ #tuneDialog:has(.tuneEnds) .panelTitle,#tuneDialog:has(.tuneEnds) .comboForms,#tuneDialog:has(.tuneEnds) .tuneStyles{margin:.73rem 0}
+}
+
+/* Pair the next boss's nine cells with the tactical choices on wide screens. */
+@media(min-aspect-ratio:1001/1000){
+ #tuneDialog[open]:has(.tuneEnds):has(.octaveCells){
+   display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+   grid-template-areas:'head head' 'forms forms' 'preview preview' 'styles next' 'styleinfo cells' 'ends cells' 'info cells' 'help cells' 'foot foot';
+   width:112rem;gap:.85rem 2.16rem;padding:2.05rem 2.8rem
+ }
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .panelTitle{grid-area:head;margin:0 0 .35rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .comboForms{grid-area:forms;margin:0;gap:1.3rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .tuneLines{grid-area:preview;gap:1.3rem;margin-bottom:.56rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .tuneStyles{grid-area:styles;gap:.74rem;margin:0}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .tuneStyles+p{grid-area:styleinfo}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .tuneEnds{grid-area:ends;margin:.3rem 0 0;gap:.62rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .endDesc{grid-area:info}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .endDesc+p{grid-area:help;color:#adbed7}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells)>p{margin:0}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .octaveHint{grid-area:next;align-self:center;font-size:1.87rem;font-weight:800}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .octaveCells{grid-area:cells;margin:0;gap:.78rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .actions{grid-area:foot;position:static;margin:.6rem 0 0;padding:1.47rem 0 0;border-top:1px solid #6f95c94f;background:none}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .act{min-width:23.5rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .tuneEnds button{gap:.5rem;padding:.7rem .42rem}
+}
+@media(max-height:540px) and (min-aspect-ratio:13/10){
+ #tuneDialog[open]:has(.tuneEnds):has(.octaveCells){width:123rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells) .tuneStyles button,#tuneDialog:has(.tuneEnds):has(.octaveCells) .octaveCells button,#tuneDialog:has(.tuneEnds):has(.octaveCells) .tuneEnds button{font-size:2.04rem}
+ #tuneDialog:has(.tuneEnds):has(.octaveCells)>p{font-size:1.86rem}
+}

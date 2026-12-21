@@ -1,0 +1,5 @@
+# Preserve the original file bytes across Windows and Linux for offline builds.
+* -text
+*.webp binary
+*.png binary
+*.zip binary

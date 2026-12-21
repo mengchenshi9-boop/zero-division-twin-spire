@@ -1,0 +1,388 @@
+/* Duo hangar, pilot pairing, release controls */
+#launch #teamBtn{position:absolute;bottom:calc(100% + 1rem);right:0;width:100%;height:5.38rem;display:flex;align-items:center;gap:1.13rem;padding:.45rem 1.63rem;color:#fff;border:1px solid #b5f5ffbc;background:linear-gradient(112deg,#133d62,#136ca2 72%,#194e87);box-shadow:0 .22rem .68rem #1e417738;overflow:hidden;white-space:nowrap;font-weight:800;border-radius:.36rem}
+#teamBtn>*{transform:skew(10deg)}
+#teamBtn i{color:#a1f5ff;display:grid;place-items:center;font-size:2.5rem}
+#teamBtn b{font-size:2.11rem;line-height:1.35}
+#teamBtn small{font-size:1.36rem;letter-spacing:.012em;color:#dbfaff;margin-left:auto}
+#teamBtn .teamAvatar{width:4.11rem;height:4.11rem;overflow:hidden;position:relative;border-radius:50%;border:.14rem solid #ffe286}
+#teamBtn .teamAvatar img{width:490%;position:absolute;left:var(--left);top:calc(var(--top)*1.115)}
+#launch #teamBtn.active{background:linear-gradient(98deg,#202960,#6243b5 78%,#20559f);border-color:#ffe69e}
+#teamBtn.active b{color:#fff3b6}
+#teamBtn.active small{font-size:1.74rem;color:#fff}
+#launch #teamBtn:hover{filter:brightness(1.18)}
+.tile.reserve{outline:.34rem solid #7c55ff;outline-offset:-.1rem}
+.tile.reserve:after{content:'后援';position:absolute;top:0;right:0;background:#633bd3;color:white;line-height:1.24;font-size:1.35rem;font-weight:900;padding:.28rem .5rem;z-index:2;border-bottom-left-radius:.55rem;text-shadow:none}
+.bondArt{display:inline-block;width:7rem;flex:none;aspect-ratio:1;background-image:var(--tile);background-size:411% 411%;background-position:calc(.45% + var(--bx)*.991) calc(.45% + var(--by)*.991);border-radius:.66rem;box-shadow:inset 0 0 0 .16rem #a3c7ec55,0 .2rem .63rem #08172d66;vertical-align:middle}
+#box.teamRoom{border-top:.31rem solid #71e0ff;width:120rem;padding:2.28rem 3.1rem 2.46rem;background:radial-gradient(ellipse at 78% -8%,#47347b59,transparent 65%),linear-gradient(133deg,#172d4d,#0e1831 82%)}
+.teamRoom .expTabs{margin-inline:3.4rem}
+.teamRoom .expTop{margin-bottom:1.12rem}
+.bandHint,.bandRecord,.bandPlay,.bandSelect,.bandCover,.bandInfo,.teamGo,.teamRoom button,.bandFilters,.bandBrief,.bandResult,#carryTeam,.bandRecord b,.bandGuide h3,.bandMarks{display:flex;align-items:center;gap:1.27rem}
+.bandHint{margin-bottom:1.17rem;font-size:1.64rem;color:#adc7e3;font-weight:600}
+.bandHint b,.bandRecord b{color:#98ebff;letter-spacing:.02em}
+.bandHint button,.bandPlay button,.teamGo button,.bandBrief button{align-items:center;justify-content:center;gap:.79rem;border:1px solid #7299c668;border-radius:.59rem;font-weight:800;color:#edfaff;background:#263e65;white-space:nowrap;min-height:4.15rem;padding:.61rem 1.65rem;font-size:1.66rem}
+.bandHint button{margin-left:auto}
+.teamRoom .relayFace{height:14rem}
+.teamRoom .relayFace strong{font-size:4.21rem}
+.teamRoom .relayPilot{border-radius:1rem}
+.teamRoom #flipTeam{justify-content:center}
+.bandSelect{padding:1.23rem 1.52rem .31rem;gap:1.07rem}
+.bandSelect select,.bandFilters select{background:#10203c;border:1px solid #7fafdf78;border-radius:.5rem;color:white;font-weight:700;line-height:1.22;font-size:1.69rem;cursor:pointer;padding:.42rem 1.07rem;min-height:3.83rem;outline-color:#ffedac;min-width:0}
+.bandSelect select:first-child{width:33%}
+.bandSelect select:last-child{flex:1}
+.bandCover{padding:.7rem 1.52rem 1.05rem;gap:1.24rem}
+.bandCover .artIcon{width:5.46rem}
+.bandCover b{font-size:1.59rem;color:var(--c)}
+#box .bandCover p,#box .bandInfo p,#box .bandBrief p,#box .bandResult p{font-size:1.53rem;line-height:1.44;font-weight:500;color:#d6e5f7;margin:.24rem 0 0;text-align:left}
+.bandInfo{margin-top:1.49rem;gap:1.65rem;background:linear-gradient(104deg,#1e2752cf,#32245b94 40%,#122d4fba);border:1px solid #8884d47a;border-radius:.86rem;padding:1.33rem 1.78rem}
+.bandInfo .bondArt{width:10rem;border:.15rem solid #ffaa91;border-radius:.88rem;box-shadow:0 0 2.6rem #764beb52}
+.bandInfo>div{flex:1;display:grid;align-items:center;grid-template-columns:auto 1fr;column-gap:1.15rem}
+.bandInfo>div:last-child{border-left:1px solid #869ccc58;padding-left:2.3rem}
+.bandInfo small{font-weight:750;color:#ffe893;letter-spacing:.02em;font-size:1.56rem}
+.bandInfo>div:last-child small{color:#94f5d8}
+.bandInfo h3{font-size:2.3rem;color:#fff;margin:0}
+#box .bandInfo p{grid-column:1/-1;font-size:1.65rem;min-height:4.75rem;margin-top:.52rem}
+.bandPlay{margin-top:1.45rem}
+.bandPlay strong{font-size:1.78rem;color:#b7dafa;margin-right:.53rem}
+.bandPlay .bondArt{width:3.4rem;border-radius:.31rem}
+.bandPlay button{font-size:1.78rem;padding:.48rem 1.69rem .48rem .66rem;gap:1.04rem;background:#1e3455}
+.bandPlay button[aria-pressed=true],.bandBrief button[aria-pressed=true]{color:#ffdf78;background:#564025;border-color:#ffe077}
+#jointAuto{margin-left:auto;padding-inline:1.6rem}
+.bandTactic{color:#c1dbf8;font-weight:600;margin-top:.73rem;font-size:1.54rem}
+.bandRecord{justify-content:space-between;margin-top:1.26rem;padding-top:1.32rem;border-top:1px solid #6782a556;font-size:1.67rem;color:#acc1df}
+.sealSet{display:inline-flex;align-items:center;gap:.76rem;vertical-align:.06em}
+.sealSet i{width:1.09rem;aspect-ratio:1;background:#47587c;transform:rotate(45deg);border:1px solid #7789ac}
+.sealSet i.lit{background:#ffe073;border-color:#fff3b4;box-shadow:0 0 .88rem #ffb52c66}
+.bandMarks{gap:.7rem;margin-top:1.03rem;justify-content:space-between}
+.bandMarks span{background:#11253e;border:1px solid #719eda40;padding:.64rem 1.2rem;font-size:1.54rem;color:#bed0ed;white-space:nowrap;border-radius:.46rem;flex:auto;text-align:center}
+.bandMarks .got{color:#ffdf81;background:#8d672637;border-color:#f5ba694d}
+.teamGo{padding-top:1.7rem;margin-top:1.78rem;border-top:1px solid #6782a55c;gap:1.24rem}
+.teamGo>div{display:flex;flex-direction:column;gap:.32rem;margin-right:auto}
+.teamGo b{font-size:2rem}
+.teamGo span{font-size:1.54rem;color:#a2c7f3}
+.teamGo button{font-size:1.84rem;min-height:5.84rem;padding-inline:2.28rem}
+.teamGo #pairStart{font-size:2.1rem;min-width:17rem}
+#toSingle{background:#172a49;color:#cadcf4}
+#pairTrial{background:linear-gradient(108deg,#453181,#2458a4);border-color:#a081e491}
+#box .teamRoom button:active,.teamRoom button:active{filter:brightness(.88)}
+#box .teamRoom .rsGold,#rsBody .teamGo .rsGold{color:#192039;background:linear-gradient(108deg,#fff18c,#ffcf1c);border-color:#ffe578}
+.bandFilters{margin-block:.75rem 1.55rem;color:#abd1ef}
+.bandFilters>b{color:#ffdea2;font-size:1.78rem;margin-right:auto}
+.bondAlbum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.14rem}
+.bondAlbum button{padding:.93rem;background:linear-gradient(110deg,#253a5f,#142846);border-radius:.69rem;border:1px solid #668ab552;color:#fff;gap:1.04rem;text-align:left}
+.bondAlbum .bondArt{width:7.02rem}
+.bondAlbum button b,.bondAlbum button small,.bondAlbum button em{display:block}
+.bondAlbum button small{color:#acdbfe;font-size:1.32rem;font-weight:700}
+.bondAlbum button b{margin:.29rem 0;font-size:1.97rem}
+.bondAlbum button em{font-size:1.37rem;font-style:normal;font-weight:650;color:#ddc5ff}
+.bondAlbum .sealSet{gap:.61rem}
+.bondAlbum .sealSet i{width:.81rem}
+.bondAlbum button[aria-pressed=true]{border-color:#ffe183;background:linear-gradient(115deg,#53447f,#443668)}
+.bandGuide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.bandGuide section{background:#1c3153c9;border:1px solid #779bda47;border-radius:.8rem;padding:1.67rem 1.97rem}
+.bandGuide h3{font-size:2rem;color:#87e2ff;margin:.25rem 0 .4rem}
+#box .bandGuide p{font-size:1.73rem;margin:0;line-height:1.69;color:#d3e0f4}
+#carryTeam{font-size:1.66rem;margin-top:1.13rem;padding:.77rem 1rem;background:linear-gradient(107deg,#192d49,#412764ba);border-radius:.61rem;border:1px solid #b099fb68;color:#fff;width:100%;gap:1.23rem}
+#carryTeam .bondArt{width:4.06rem}
+#carryTeam strong{margin-left:auto;color:#ffe38e;display:flex;align-items:center}
+#carryTeam span{color:#d0befa}
+/* In battle */
+#controls #joint{position:absolute;bottom:13.58rem;right:13.2rem;width:8.08rem;box-shadow:0 .35rem .66rem #141a397a;--c:#8eedff;pointer-events:auto}
+#controls #joint>div{position:absolute;inset:.55rem;overflow:hidden;border-radius:50%;background:#102547}
+#joint .bondArt{width:100%;border-radius:50%}
+#controls #joint:not(.ready) .bondArt{opacity:.44}
+#controls #joint b{font-size:2.12rem;text-shadow:0 .1rem .38rem #1a132e}
+#controls #joint.ready{--c:#ffd641;filter:drop-shadow(0 0 .8rem #ff952e);outline:.22rem solid #ffec9c;outline-offset:.15rem}
+#controls #joint.ready .bondArt{animation:duoPulse 1.42s infinite}
+@keyframes duoPulse{0%,100%{scale:1.02;filter:brightness(1)}50%{scale:1.125;filter:brightness(1.36)}}
+#teamCue{position:absolute;right:max(4.68rem,env(safe-area-inset-right));bottom:31.24rem;font-size:1.68rem;min-width:19rem;letter-spacing:.02em;border-radius:.37rem;background:linear-gradient(113deg,#10244def,#16376be8);border:1px solid #b48bffdf;padding:.7rem 1.2rem;text-align:center;font-weight:850;color:#ffe5fa;pointer-events:none;z-index:3}
+#teamCue.gold,#teamCue.pairReady{color:#192045;background:linear-gradient(125deg,#fff8ac,#ffcc44);border-color:#fff4ca}
+#teamCue.windup{color:#fff0d4;background:linear-gradient(116deg,#742e52,#962e3b);border-color:#ffaa71}
+#teamCue.pairReady{background:linear-gradient(122deg,#b2efff,#62dbff);border-color:#9dfcff}
+#jointCall{position:absolute;bottom:23.9%;left:50%;width:49rem;height:8.7rem;transform:translateX(-50%) skewX(-10deg);display:grid;grid-template-columns:1fr 19.3rem 1fr;align-items:center;overflow:hidden;background:linear-gradient(90deg,transparent,#332151 28%,#161f43 67%,transparent);isolation:isolate;clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);border-block:2px solid #fff4b2;pointer-events:none;z-index:4;color:white}
+#jointCall.on{animation:jointIn 1.3s both cubic-bezier(.17,.72,.25,.98)}
+@keyframes jointIn{0%{clip-path:inset(46% 49%);opacity:0}14%{clip-path:inset(0);opacity:1}76%{clip-path:inset(0);opacity:1}100%{clip-path:inset(49% 0);opacity:0}}
+.jointFace{position:relative;width:100%;height:100%;overflow:hidden;z-index:-1;background:var(--tone);mask-image:linear-gradient(90deg,#000 42%,transparent 98%)}
+.jointFace span{position:absolute;aspect-ratio:16/9;background:var(--image) center / 100% 100% no-repeat;left:var(--anchor);top:52%;width:275%;height:auto;transform:translateY(calc(-1 * var(--focus))) skewX(10deg);max-width:none}
+.jointFace.right{transform:scaleX(-1);mask-image:linear-gradient(90deg,#000 42%,transparent 98%)}
+.jointFace.right span{transform:translateY(calc(-1 * var(--focus))) skewX(-10deg)}
+#jointCall>div{white-space:nowrap;display:grid;justify-items:center;align-content:center;gap:.15rem;text-shadow:0 .25rem .66rem #271330}
+#jointCall small{font-weight:800;font-size:1.48rem;color:#9fedff;letter-spacing:.07em}
+#jointCall b{font-weight:1000;font-size:2.86rem;color:#ffea84}
+body:has(#overlay:not([hidden])) :is(#jointCall,#teamCue){display:none}
+.bandBrief,.bandResult{background:linear-gradient(111deg,#2a3158ad,#1d2d52b0);padding:1.01rem 1.5rem;margin:.94rem 0;gap:1.25rem;color:#f7e7b4;border:1px solid #91a2e24f;border-radius:.7rem}
+.bandBrief{display:grid;grid-template-columns:5.1rem 1fr auto;row-gap:.32rem}
+.bandBrief .bondArt,.bandResult .bondArt{width:5rem}
+.bandBrief>p{grid-column:1/-1}
+.bandResult .sealSet{margin-right:.46rem}
+.bandResult strong{margin-left:auto;display:flex;align-items:center;gap:.65rem;font-size:1.56rem;color:#ffe091}
+#box .bandResult b,#box .bandBrief b{font-size:1.74rem;color:#ffecaa}
+#box .bandBrief p,#box .bandResult p{font-size:1.51rem;line-height:1.36}
+.extraMix{display:flex;gap:1.25rem;align-items:center;justify-content:space-around;flex-wrap:wrap}
+#box.tactic .chooseArt>.bondArt{display:block;position:static;width:11rem;height:auto;transform:none;margin:0 auto;border-radius:1.03rem;background-image:var(--tile);background-size:411% 411%;background-position:calc(.45% + var(--bx)*.991) calc(.45% + var(--by)*.991)}
+@media(max-aspect-ratio:1/1){
+  #box.tactic .chooseArt>.bondArt{width:8.7rem}
+}
+#box.end:has(.bandResult) .actions{position:sticky;bottom:-1.6rem;background:linear-gradient(#0f1e3d,#0f1e3c);padding-block:1.24rem .36rem;z-index:3}
+#box.end:has(.bandResult){padding-block:1.6rem}
+#box.end:has(.bandResult) .resultsStars,#box.end:has(.bandResult) .prizeLine{margin:.8rem 0}
+@media(min-aspect-ratio:1001/1000){
+ #box.end:has(.bandResult){width:90rem}
+ #box.end:has(.bandResult) .actions{margin-top:1rem}
+ #box.end:has(.bandResult) .prizeLine{padding:.79rem}
+ #box.end:has(.bandResult) .panelTitle{margin-bottom:1.14rem}
+ #box.end:has(.bandResult) .riftLink{margin-top:.93rem}
+ #box.end:has(.bandResult) .summary{margin:1rem 0}
+}
+#box.pause:has(.bandBrief){overflow-y:auto}
+#box.pause:has(.bandBrief) .loadout{min-height:10.5rem}
+#box.pause:has(.bandBrief) .actions{position:sticky;bottom:-2.7rem;background:#102141;padding-block:1.1rem 1.3rem;z-index:3}
+#box.surge:has(.extraMix) .rsBranchNote{margin:.37rem 0 .63rem}
+#box.surge:has(.extraMix) .rsChoices{margin-top:.76rem}
+#box.surge:has(.extraMix) .rsSymbol{font-size:5rem;margin-block:1rem}
+@media(min-aspect-ratio:1001/1000){
+ #box.surge:has(.extraMix) .chooseArt{min-height:24rem;padding:1.43rem}
+ #box.surge:has(.extraMix){padding-top:.32rem;padding-bottom:.7rem}
+ #box.surge:has(.extraMix) .panelTitle{margin-bottom:.95rem}
+ #box.surge:has(.extraMix) .rsSymbol{height:6.77rem;width:6.77rem;font-size:3.79rem;margin-block:.38rem}
+ #box.end:has(.bandResult) .prizeItems>button{padding-block:.52rem}
+ #box.end:has(.bandResult) .prizeItems .gearImg{width:5.4rem}
+ #box.end:has(.bandResult) .rsReward{margin-block:.78rem;padding-block:.76rem}
+ #box.end:has(.bandResult) .bandResult{margin:.74rem 0;padding-block:.73rem}
+ #box.end:has(.bandResult) .riftLink{margin-top:.59rem;padding-block:.56rem}
+}
+@media(min-aspect-ratio:1001/1000) and (max-height:550px){
+  #teamCue{right:5.75rem;bottom:38.15rem;font-size:2rem}
+  .bandHint,.teamGo span,.bandTactic,#box .bandCover p,#box .bandInfo p,#box .bandBrief p,#box .bandResult p,.bandMarks span{font-size:1.83rem}
+  .bandPlay button,.teamGo button,.bandSelect select,.bandHint button,.bandFilters select{font-size:2rem}
+}
+@media(max-aspect-ratio:1/1){
+  #launch #teamBtn{top:0;height:7.1rem;left:0;right:auto;width:32.6%;padding:.5rem .67rem;gap:.6rem;justify-content:center}
+  #teamBtn>*{transform:skew(5deg)}
+  #launch #teamBtn b{font-size:1.81rem}
+  #teamBtn>svg,#teamBtn>.ico,#teamBtn small{display:none}
+  #launch #teamBtn i{font-size:1.95rem}
+  #launch #teamBtn.active b{font-size:1.72rem}
+  #launch #mapBtn{grid-column:2/3;grid-row:1;width:100%;padding-inline:1.33rem}
+  #launch #mapBtn>span{gap:.55rem;display:flex}
+  #mapBtn>span:first-of-type{flex-direction:column!important;align-items:start!important}
+  #launch #mapBtn small{font-size:1.36rem}
+  #launch #mapBtn b{font-size:2.4rem}
+  #launch #mapBtn strong{padding:.58rem .83rem;font-size:1.56rem}
+  #launch #mapBtn .stars{font-size:1.35rem}
+  #controls #joint{bottom:14.45rem;right:13.16rem;width:9.3rem}
+  #teamCue{right:3.76rem;bottom:calc(35.8rem + max(0rem,env(safe-area-inset-bottom) - 2rem));font-size:1.83rem}
+  #jointCall{bottom:auto;top:30%;width:min(92vw,55rem);height:8rem}
+  .inTeam #hint{transform:none;left:2.3rem;bottom:23rem;width:21rem;font-size:1.68rem;white-space:normal;line-height:1.45;pointer-events:none;padding:1rem}
+  .inTeam #notice{top:23.65%}
+  .inTeam #jointCall small{font-size:1.3rem}
+  .inTeam #jointCall b{font-size:2.4rem}
+  #jointCall>div{min-width:19rem}
+  #box.teamRoom{width:94vw;padding:2.1rem 1.89rem 2.19rem}
+  .teamRoom .expTabs{margin-inline:0}
+  .teamRoom .relayTeam{gap:1.2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teamRoom .relayFace{height:15rem}
+  .teamRoom .relayFace img{object-position:calc(var(--x)*1.13) var(--y)}
+  .teamRoom .relayFace>div{padding:1rem}
+  .teamRoom .relayFace strong{font-size:2.93rem;text-shadow:0 .17rem .58rem #0c1135}
+  .teamRoom .relayFace small{font-size:1.6rem}
+  .teamRoom #flipTeam{left:50%;top:7.55rem;width:5.11rem;height:5.11rem;font-size:1.96rem}
+  .bandHint{font-size:1.74rem;gap:.95rem}
+  .bandHint b{display:none}
+  .bandSelect{display:grid;grid-template-columns:100%;padding:.89rem .72rem;gap:.59rem}
+  .bandSelect select,.bandSelect select:first-child,.bandSelect select:last-child,.bandFilters select{width:100%;font-size:1.79rem;padding:.41rem .5rem;min-height:4.8rem}
+  .bandCover{padding:.56rem 1rem 1rem;align-items:start}
+  .bandCover .artIcon{display:none}
+  .bandCover b{font-size:1.68rem}
+  #box .bandCover p{font-size:1.72rem;line-height:1.39;margin-top:.43rem}
+  .bandInfo{display:grid;grid-template-columns:8.5rem 1fr;gap:1.1rem 1.31rem;padding:1.04rem 1.38rem}
+  .bandInfo .bondArt{width:8.5rem}
+  .bandInfo>div:last-child{grid-column:1/-1;border-left:0;padding:1rem 0 0;border-top:1px solid #889fd15c}
+  #box .bandInfo p{min-height:auto;margin-top:.4rem;font-size:1.88rem}
+  .bandPlay{gap:.66rem;display:grid;grid-template-columns:repeat(3,1fr) 1.66fr}
+  .bandPlay strong{display:none}
+  .bandPlay button,.bandHint button,.bandBrief button{font-size:1.79rem;min-height:5.06rem;padding:.38rem .51rem;gap:.49rem}
+  #jointAuto{padding-inline:.78rem;margin:0}
+  #jointAuto svg{display:none}
+  .bandPlay .bondArt{width:3.1rem}
+  .bandTactic{font-size:1.78rem}
+  .bandRecord{font-size:1.54rem;flex-wrap:wrap;gap:.7rem}
+  .bandMarks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bandMarks span{padding:.57rem .4rem;font-size:1.53rem;text-align:left}
+  .teamGo{gap:.81rem;display:grid;grid-template-columns:repeat(2,1fr);padding-top:1rem;margin-top:1rem}
+  .teamGo>div{grid-column:1/-1;flex-direction:row;align-items:center;gap:1.44rem}
+  .teamGo>div span{font-size:1.71rem}
+  .teamGo button{font-size:2rem;padding-inline:1.06rem}
+  .bandFilters{gap:.79rem;font-size:1.91rem;flex-wrap:wrap}
+  .bandFilters>b{display:none}
+  .bandFilters select{width:37%}
+  .bondAlbum{grid-template-columns:repeat(2,minmax(0,1fr));gap:.91rem}
+  .bondAlbum button{gap:.81rem;padding:.71rem}
+  .bondAlbum button small{font-size:1.51rem}
+  .bondAlbum button b{font-size:1.96rem}
+  .bondAlbum .bondArt{width:6.49rem}
+  .bondAlbum button em{font-size:1.42rem}
+  .bandGuide{grid-template-columns:1fr}
+  #carryTeam{font-size:1.75rem;gap:.93rem}
+  .bandBrief,.bandResult{padding:.96rem 1.17rem;gap:.69rem}
+  #box .bandBrief p,#box .bandResult p{font-size:1.74rem}
+  #box .bandBrief b,#box .bandResult b{font-size:1.93rem}
+  .bandResult{flex-wrap:wrap}
+  .bandResult .bondArt{width:5rem}
+  .bandResult>div{flex:1}
+  .bandResult>strong{width:100%;justify-content:center}
+  .extraMix{gap:.67rem}
+}
+
+/* Two fixed launch rows keep both difficulty and trial buttons reachable. */
+@media(max-aspect-ratio:1/1){
+  #launch .deployModes{grid-column:1;grid-row:2;width:100%}
+  #launch #start{grid-column:2;grid-row:2}
+  #launch #teamBtn{width:34%}
+  .teamRoom .heading small{display:none}
+  #box.teamRoom{padding:1.45rem 1.51rem}
+  .teamRoom .expTop{gap:.59rem .74rem;margin-bottom:.74rem}
+  .teamRoom .relayFace{height:13.46rem}
+  .teamRoom #flipTeam{top:6.8rem}
+  .bandHint{margin-bottom:.79rem}
+  .bandInfo{margin-top:1.02rem;gap:.85rem 1.14rem}
+  .teamRoom #rsBody .bandInfo h3{font-size:2.37rem;margin:.16rem 0}
+  .bandInfo>div:last-child{padding-top:.56rem}
+  .bandPlay{margin-top:1rem}
+  .bandRecord{margin-top:.81rem;padding-top:.9rem}
+  .bandMarks{margin-top:.68rem}
+  .teamGo{display:flex;flex-wrap:wrap;gap:.7rem}
+  .teamGo>div{width:100%}
+  .teamGo button{flex:auto;font-size:1.77rem;min-height:5.78rem;padding:0 .51rem}
+  .teamGo button .ico{display:none}
+  .teamGo #pairStart{min-width:11rem;font-size:1.91rem}
+  .teamGo>div span{font-size:1.55rem}
+}
+@media(min-aspect-ratio:1001/1000){
+  #box.teamRoom{padding:1.73rem 2.87rem 1.4rem}
+  .teamRoom .expTop{margin-bottom:.72rem}
+  .bandHint{margin-bottom:.84rem}
+  .teamRoom .relayFace{height:11.42rem}
+  .teamRoom #flipTeam{top:5.71rem}
+  .teamRoom .relayFace>div{padding:1.17rem 1.8rem}
+  .teamRoom .relayFace strong{font-size:3.86rem}
+  .bandSelect{padding-top:.81rem}
+  .bandCover{padding:.48rem 1.52rem .66rem}
+  .bandInfo{margin-top:.94rem;padding:.73rem 1.52rem}
+  .bandInfo .bondArt{width:8.27rem}
+  .teamRoom #rsBody .bandInfo h3{font-size:2.41rem;margin:0}
+  #box .bandInfo p{margin:.36rem 0 0;min-height:4.64rem}
+  .bandPlay{margin-top:.87rem}
+  .bandTactic{margin-top:.44rem}
+  .bandRecord{margin-top:.73rem;padding-top:.73rem}
+  .bandMarks{margin-top:.71rem}
+  .bandMarks span{padding:.4rem .85rem}
+  .teamGo{margin-top:.94rem;padding-top:1rem}
+  .teamGo button{min-height:5.52rem}
+}
+
+.bandNext{display:flex;align-items:center;gap:1.15rem;color:#d3e6ff;font-size:1.52rem;margin:.44rem 0 0;line-height:1.5}
+.bandNext b{color:#92e9ff}
+#controls #tag.pursuit:not(.sharp){filter:drop-shadow(0 0 1.16rem #55d8ff);outline:solid .23rem #76eeff;outline-offset:.26rem}
+@media(min-aspect-ratio:1001/1000){
+  .bandHint{margin-bottom:.54rem}
+  .bandRecord{margin-top:.5rem;padding-top:.56rem}
+  .bandPlay{margin-top:.71rem}
+  .teamGo{margin-top:.72rem;padding-top:.73rem}
+  .teamRoom .relayFace{height:11.22rem}
+}
+@media(max-aspect-ratio:1/1){
+  .bandNext{font-size:1.61rem;display:block;margin-top:.71rem}
+  .bandNext b{margin-right:1rem}
+  .teamRoom .relayFace{height:12.27rem}
+  .teamRoom #flipTeam{top:6.14rem}
+  .bandMarks{margin-top:.53rem}
+  .bandInfo{gap:.47rem 1.1rem}
+  .bandSelect{padding-block:.63rem}
+}
+
+@media(max-aspect-ratio:1/1){
+ .teamRoom .expTabs .tab{min-height:4.89rem}
+ #box.teamRoom{padding:1.1rem 1.44rem}
+ .teamRoom .expTop{gap:.22rem .65rem}
+ .teamRoom .relayFace{height:11.59rem}
+ .bandInfo{padding:.72rem 1.15rem}
+ .bandCover{padding:.34rem .78rem .64rem}
+ .bandRecord{margin-top:.61rem;padding-top:.6rem}
+ .bandNext{margin-top:.31rem}
+ .teamGo{padding-top:.56rem}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:12/25){
+ #box.teamRoom{display:flex;flex-direction:column;overflow:hidden}
+ .teamRoom #rsBody{overflow-y:auto;overscroll-behavior:contain;padding-right:.28rem;scrollbar-width:thin}
+ .teamRoom .expTop{flex-shrink:0}
+ .teamGo{position:sticky;bottom:0;background:linear-gradient(#0f1c39,#111c34);padding-block:.93rem .3rem;z-index:3}
+}
+
+#box.end:has(.bandResult) .actions{padding-inline:.64rem}
+#box.surge .chooseJob,#box.surge .doubleStyle{margin:.56rem auto .82rem;gap:.77rem;flex-wrap:wrap}
+#box.surge .chooseJob span{font-size:1.54rem;color:#95eaff}
+#box.surge .doubleStyle span{color:#ffe37f}
+#box.surge .chooseJob button,#box.surge .doubleStyle button{padding:.54rem 1.33rem}
+#box.surge .chooseJob [aria-pressed=true]{border-color:#87fede;background:#1a504d;color:#a6ffe6}
+#box.surge .doubleStyle [aria-pressed=true]{border-color:#ffe788;background:#534632;color:#ffe591}
+@media(max-aspect-ratio:1/1){
+ #box.surge .chooseJob span{width:100%;text-align:center;font-size:1.81rem}
+ #box.surge:has(.extraMix) .chooseArt{padding:1.12rem 1.44rem;gap:.5rem 1.04rem}
+ #box.surge:has(.extraMix) .rsSymbol{width:6.52rem;height:6.52rem;margin:0 auto}
+ #box.surge:has(.extraMix) .rsBranchNote{font-size:1.69rem}
+ #box.surge:has(.extraMix) .rsSwitch{gap:.48rem .86rem}
+ #box.surge:has(.extraMix) .rsSwitch button{font-size:1.83rem;padding:.74rem 1.1rem}
+ #box.surge:has(.extraMix) .rsChoices{gap:.68rem}
+ #box.surge:has(.extraMix) .panelTitle{margin-bottom:.94rem}
+}
+
+/* Replacing the branch controls while retaining their scroll position must
+   not re-anchor the sheet to the last selected card on touch browsers. */
+#box.surge,#box.teamRoom,.teamRoom #rsBody{overflow-anchor:none}
+@media(max-aspect-ratio:1/1){
+  #box.surge:has(.extraMix) .chooseArt p{margin:.28rem 0}
+  #box.surge:has(.extraMix) .chooseArt small{padding-top:.43rem}
+  #box.surge:has(.extraMix) .chooseArt{padding-block:.91rem;row-gap:.33rem}
+  #box.surge:has(.extraMix){max-height:94vh}
+  .inTeam #hud:has(#jointCall:not([hidden])) #cut.on{opacity:0;visibility:hidden}
+}
+
+/* Three guided attempts, with the same timing and input targets as team play. */
+.bandHint #trainTeam{color:#ffe479;border-color:#ffdf7966;background:linear-gradient(110deg,#433752,#3f3851)}
+.bandHint #trainTeam+#randomTeam{margin-left:0}
+.drillIntro span{font-weight:700}
+#battle.drill :is(#time,#notice,#boss,#mission,#teamCue,#inventory,#artHud,#hint,#autoNote,#combo,#shield,#cut,#topright>span){display:none!important}
+.drill #controls button:not(.learn){opacity:.44;filter:saturate(.46)}
+.drill #controls #ult{visibility:hidden}
+.drill #controls button.learn{opacity:1;filter:drop-shadow(0 .08rem 1.09rem #ffde509c);outline:.32rem solid #ffda43;outline-offset:.56rem;--c:#ffe655}
+.drill #controls .learn span{color:#ffe768;background:#0d1e38;border-radius:.37rem;padding:.24rem .7rem;bottom:-3.55rem}
+#drillCard{position:absolute;top:max(1.96rem,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:53rem;display:grid;text-align:center;padding:1.18rem 2rem 1.52rem;gap:.67rem;border:.16rem solid #88deff73;border-top:.26rem solid #85eaff;background:linear-gradient(112deg,#102344f7,#161d39f4);border-radius:1.09rem;box-shadow:0 1rem 2.8rem #090e2b80}
+#drillDots{display:grid;grid-template-columns:repeat(3,1fr);gap:.57rem}
+#drillDots b{font-size:1.61rem;color:#bdceea;border-bottom:.25rem solid #596782;padding-bottom:.79rem}
+#drillDots b.now{color:#fff2b1;border-color:#ffdc47}
+#drillDots b.done{color:#8affdb;border-color:#63e8cc}
+#drillStep{font-size:2.76rem;color:#ffe25f;line-height:1.2}
+#drillHelp{font-size:1.76rem;font-weight:600;line-height:1.36;color:#ddedff}
+.drillReceipt{display:grid;gap:.72rem}
+.drillReceipt div{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#233d60;border-left:.38rem solid #82e4ef;padding:1.1rem 1.42rem;font-size:1.75rem}
+.drillReceipt b{font-size:1.92rem;color:#a4ffda}
+@media(max-aspect-ratio:1/1){
+  #drillCard{top:max(10.7rem,calc(env(safe-area-inset-top) + 9.6rem));width:91vw;padding-inline:1.49rem}
+  #drillDots b{font-size:1.84rem}
+  #drillHelp{font-size:1.98rem}
+  #drillStep{font-size:3.23rem}
+  .drill #jointCall{top:auto;bottom:40rem}
+  .drill #controls button.learn span{bottom:-4.05rem}
+  #box:has(.drillReceipt) .actions{flex-wrap:wrap;gap:.73rem}
+  #box:has(.drillReceipt) .act{padding-inline:1.13rem;font-size:1.89rem;min-width:0}
+  .drillReceipt div{font-size:1.81rem}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){
+  .drill #jointCall{top:auto;bottom:6rem;width:48vw}
+  .drill #jointCall .jointFace{visibility:hidden}
+  .drill #jointCall{left:26%;grid-template-columns:1fr 20rem 1fr}
+}
+
+#box:has(.drillReceipt) .actions,#box:has(.drillPause) .actions{padding-inline:.72rem}
+#box:has(.drillPause) .act{flex:1;min-width:0;padding-inline:.72rem}
+#box .drillReceipt+p{margin-block:1.25rem;color:#c3dfff}

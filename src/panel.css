@@ -1,0 +1,69 @@
+#overlay{background:#06132ebb;backdrop-filter:blur(6px);display:grid;place-items:center;color:white}
+#box{position:relative;isolation:isolate;width:66rem;max-width:94vw;max-height:94vh;padding:3.2rem 4.1rem 3.75rem;background:linear-gradient(135deg,#243855,#101c35 75%);box-shadow:0 2rem 6rem #06132f70;border:1px solid #a5d6ff52;border-top:.4rem solid #60dfff;border-radius:.75rem;overflow:auto;touch-action:pan-y;scrollbar-width:thin}
+#box:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 6px,#9efaff0a 6px 8px);mask-image:linear-gradient(215deg,#000,transparent 33%);z-index:-1}
+#box *{touch-action:pan-y}
+#box p{font-size:1.72rem;color:#d1dff4;line-height:1.65}
+.panelTitle{justify-content:space-between;margin-bottom:2.3rem}
+.panelTitle small{font:900 italic 1.57rem var(--digit);letter-spacing:.19rem;color:#65e2ff}
+.panelTitle h2{font-size:3.6rem;letter-spacing:.06em;transform:skew(-8deg);line-height:1.3}
+.panelTitle button{font-size:2rem;width:4.3rem;aspect-ratio:1;background:#324968;display:grid;place-items:center;align-self:flex-start;border:1px solid #b6d6fd5e;border-radius:.5rem}
+.panelTitle button:hover,.tools button:hover{background:#547196}
+.actions{gap:1.55rem;justify-content:center;margin-top:3rem}
+.act{gap:1.1rem;justify-content:center;min-height:5.55rem;min-width:17.5rem;padding:1.2rem 2.5rem;background:#344e70;border:.15rem solid #ffffff38;color:#fff;font-size:1.95rem;transform:skew(-7deg);border-radius:.45rem;white-space:nowrap}
+.act .ico{width:1.24em;height:1.24em}
+.primary{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.act:hover:not(:disabled){filter:brightness(1.16);transform:skew(-7deg) translateY(-.23rem)}
+.rule,.boost{padding:1.6rem 0;gap:2.1rem;border-top:1px solid #acc8f53b}
+.rule>.ico,.boost>.ico{color:#54d8ff;font-size:2.8rem}
+.rule b,.boost b{font-size:2.05rem;display:inline-block;margin-bottom:.27rem}
+#box.guide{width:74rem;padding-top:2.5rem;padding-bottom:2.6rem}
+.guide .rule{padding:1.17rem 0}
+.guide .actions{margin-top:1.6rem}
+.boost div{flex:1}.boost button{font-size:1.65rem;min-width:13.5rem}
+.boost small{color:#a4e6ff;font:700 1.5rem var(--digit)}
+.bank{display:flex;align-items:center;gap:1rem;font:900 italic 2.45rem var(--digit),"Microsoft YaHei",sans-serif;color:#66e5ff;margin-bottom:1.45rem}
+.lab .bank{position:absolute;top:5rem;right:12rem;font-size:2.15rem}
+.lab>p{margin-bottom:2rem}
+.summary{margin:2.4rem 0 3rem;justify-content:space-between;text-align:center}
+.summary div{display:flex;flex-direction:column;gap:.4rem;flex:1;border-right:1px solid #89b9f044}
+.summary div:last-child{border-right:0}
+.summary strong{font:italic 900 3.2rem var(--digit);letter-spacing:.04em}
+.summary small{color:#cbddf7;font-size:1.56rem;letter-spacing:.12em}
+.record{justify-content:space-between;padding:1.35rem 1rem;border-top:1px solid #b5daff30;font:600 1.85rem var(--digit),"Microsoft YaHei",sans-serif}
+.record b{color:#fff!important}
+.record span{min-width:9rem;text-align:right;color:#c5d9f6}
+.end .slots{justify-content:center;margin-bottom:3.2rem}
+.end .bank{justify-content:center}
+.end>p{text-align:center}
+#box.pause{width:76rem}
+.loadout{display:grid;grid-template-columns:repeat(2,1fr);gap:.95rem}
+.entry{gap:1.2rem;background:#06133285;padding:1.38rem 1rem 1.38rem 1.6rem;border-radius:.4rem;border-left:.38rem solid var(--tint)}
+.entry>.ico{color:var(--tint);font-size:2.3rem}
+.entry b{font-size:1.75rem}
+#box .entry p{font-size:1.43rem;margin-top:.32rem}
+.tools{display:flex;justify-content:center;gap:1.2rem;margin-top:2.2rem}
+.tools button{min-width:4.7rem;height:4.7rem;padding:.75rem 1.3rem;background:#324968;border-radius:.4rem;display:flex;justify-content:center;align-items:center;gap:.7rem}
+#box.levelup{width:96rem;border:0;background:transparent;box-shadow:none;overflow:visible;padding:0}
+#box.levelup:before{display:none}
+.levelup .panelTitle{justify-content:center;text-align:center;margin-bottom:3.3rem}
+.levelup h2{font-size:4.65rem;text-shadow:0 .4rem 1rem #0b133f}
+.levelup .panelTitle small{color:var(--sun);font:italic 900 2.15rem var(--digit);letter-spacing:.17em;line-height:1.7}
+.cards{gap:2.3rem}
+.card{position:relative;width:0;flex:1;height:37.5rem;background:radial-gradient(ellipse farthest-side at 50% 0%,color-mix(in srgb,var(--tint) 27%,#15233c),transparent 86%),linear-gradient(#13223afc,#0e1830fb);text-align:left;padding:2.3rem;border:1px solid color-mix(in srgb,var(--tint) 55%,#254064);border-top:.55rem solid var(--tint);border-radius:.55rem;display:flex;align-items:stretch;flex-direction:column;box-shadow:0 .8rem 2.5rem #070c2566}
+.card.gold{border-color:#ffdb57;box-shadow:0 0 2rem #ffca5561;background:linear-gradient(145deg,#5d401a,#1d1a31);--tint:#ffdf74!important}
+.cardtop{display:flex;justify-content:space-between;align-items:center}
+.cardtop span{font:900 1.6rem "Microsoft YaHei",sans-serif;color:var(--tint);letter-spacing:.1em}
+.cardtop kbd{color:#aac0e1;border:1px solid #b4c3ee66;border-radius:.4rem;padding:.23rem .66rem}
+.card>i{align-self:center;justify-content:center;height:8.6rem;width:8.6rem;margin:1.7rem 0 2.2rem;border:.18rem solid var(--tint);color:var(--tint);font-size:3.8rem;background:#0a193685;box-shadow:inset 0 0 1.25rem color-mix(in srgb,var(--tint) 22%,transparent);transform:skew(-6deg);border-radius:.6rem}
+.card>i svg{filter:drop-shadow(0 0 .8rem color-mix(in srgb,var(--tint) 44%,transparent))}
+.card h3{font-size:2.6rem;letter-spacing:.045em}
+.steps{display:flex;align-items:center;gap:1rem;color:var(--tint);font:italic 800 1.84rem var(--digit),"Microsoft YaHei",sans-serif;margin:.62rem 0 .95rem}
+.steps b{display:flex;gap:.37rem;transform:skew(-16deg)}
+.steps em{width:1.82rem;height:.67rem;background:#63779788}.steps .filled{background:var(--tint)}
+#box .card p{font-size:1.74rem;line-height:1.52;color:#e7f0ff;font-weight:500}
+.card small{margin-top:auto;padding-top:1.3rem;border-top:1px solid #b8d9fe35;color:var(--tint);font-size:1.45rem}
+.levelup .actions{justify-content:space-between;margin-top:3.6rem}
+#reroll{background:#182c4cf0;border-color:#80a7d9}
+@media(hover:hover){.card:hover{box-shadow:0 0 0 .28rem var(--tint),0 0 3rem color-mix(in srgb,var(--tint) 38%,transparent);transform:translateY(-.9rem)}}
+#toast{position:absolute;left:50%;top:14%;transform:translateX(-50%);color:#fff;background:#102342ee;font-weight:600;white-space:nowrap;padding:1.2rem 2.4rem;border-radius:.5rem;z-index:20;box-shadow:0 .45rem 2rem #0002;pointer-events:none;animation:in .2s ease-out}
+@keyframes in{from{opacity:0;translate:0 -.7rem}}

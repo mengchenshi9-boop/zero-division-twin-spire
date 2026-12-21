@@ -1,0 +1,136 @@
+/* Two-pilot challenge and quick swap */
+#relayBtn{background:linear-gradient(108deg,#2d1955,#573196 61%,#154c91);padding:0 1.39rem;gap:.91rem;color:#fff9dd;border:1px solid #fbe39e;box-shadow:0 .37rem 1.04rem #18143860}
+#relayBtn b{font-size:1.71rem;letter-spacing:.051em}
+#relayBtn i{color:#ffdb65;font-size:1.42rem}
+#relayBtn:hover{filter:brightness(1.23)}
+#box.relayRoom{background:radial-gradient(ellipse at 81% 0%,#43296980,transparent 70%),radial-gradient(ellipse at 0 60%,#075c8138,transparent 66%),#101c36;border-top-color:#ffe391}
+.relayRoom .expTabs{max-width:62rem}
+.relayRoom .heading small{letter-spacing:.12em}
+.relayRoom .rsCaption strong{color:#ffdf7b;font-size:1.86rem}
+.relayTeam,.relayAlbum,.relaySetting{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;gap:2.1rem}
+.relayPilot{position:relative;border:1px solid #7794c852;border-bottom:.22rem solid var(--c);overflow:hidden;border-radius:.79rem;background:linear-gradient(135deg,#1f3553,#15253f 71%)}
+.relayFace{position:relative;height:19.1rem;overflow:hidden;isolation:isolate;display:flex;align-items:end}
+.custom .relayFace{height:14.1rem}
+.relayFace img{position:absolute;width:100%;top:0;left:0;height:100%;object-fit:cover;object-position:var(--x) calc(var(--y)*1.06 - 15%);z-index:-2}
+.relayFace:after{position:absolute;content:'';inset:0;background:linear-gradient(86deg,#0c122df0 0%,#171f3766 36%,transparent 68%),linear-gradient(transparent 78%,#0e1d3b94);z-index:-1}
+.relayFace>div{padding:1.64rem 2rem;text-shadow:0 .25rem .79rem #0b132bc9}
+.relayFace small,.relayKit small,.relaySetting small{color:#b8eaff;font-size:1.56rem;line-height:1;font-weight:700;letter-spacing:.032em}
+.relayFace small{color:#ffe39b;letter-spacing:.1em}
+.relayFace strong{font:italic 900 4.5rem/1.06 var(--digit),"Microsoft YaHei",sans-serif;letter-spacing:.021em;display:block;margin-top:.61rem}
+.relayKit,.relaySelect,.relayOptions,.relayTrait,.relayTrait b,.relayResult,.relayResult>div,.relayAlbum button,.relayAlbum button em{display:flex;align-items:center;gap:1.38rem}
+.relayKit{padding:1.27rem 1.86rem 1.58rem;gap:1.89rem}
+.relayKit .artIcon{width:9.38rem}
+#rsBody .relayKit h3{font-size:2.22rem;margin:.49rem 0}
+.relayKit h3 em{font-size:1.67rem;color:var(--c);background:#0b1833ad;margin-left:1.08rem;padding:.32rem .83rem;font-style:normal;border-radius:.39rem}
+#box .relayKit p,#box .relaySetting p{margin:0;font-size:1.62rem;line-height:1.45;color:#c8ddf3}
+.relayKit p{min-height:4.73rem}
+.relaySelect{padding:1.06rem 1.62rem .2rem;gap:.87rem}
+.relayRoom select{color:#deefff;min-width:0;border:1px solid #536b94;background:#0e1d3c;border-radius:.48rem;font:bold 1.65rem/1.35 Arial,'Microsoft YaHei',sans-serif;padding:.63rem .83rem;cursor:pointer;min-height:4.23rem;outline-color:#ffe476}
+.relaySelect select:first-child{width:34%}
+.relaySelect select:last-child{flex:1}
+#flipTeam{position:absolute;top:7.2rem;left:50%;translate:-50% -50%;color:#1d2d44;background:#ffe071;border-radius:50%;border:.37rem solid #152746;width:6.05rem;height:6.05rem;display:grid;place-items:center;box-shadow:0 .12rem 1.55rem #0d173b91}
+.relaySetting{grid-template-columns:28rem 1fr;margin:1.62rem 0;align-items:center;gap:2rem;background:#1f385756;border:1px solid #819cca4d;border-radius:.63rem;padding:1.1rem 1.47rem}
+.relaySetting .rsTarget{padding:3.45rem 1.6rem 1.06rem}
+.relaySetting .rsTarget b{display:block;font-size:2.61rem;letter-spacing:.025em;margin-top:.3rem}
+.relaySetting strong{display:block;font-size:1.67rem;color:#ffe396;margin-top:.46rem}
+.relayTrait{margin-bottom:.4rem;gap:2.2rem}
+.relayTrait b{font-size:1.98rem;color:#83f4ff;gap:.83rem;white-space:nowrap}
+.relayTrait b .ico{width:1.17em;height:1.17em}
+.relayOptions{gap:1rem}
+.relayOptions select{min-height:3.52rem;padding:.35rem .62rem;font-size:1.6rem}
+.relayAlbum{grid-template-columns:repeat(4,minmax(0,1fr));gap:.95rem;margin-bottom:1.3rem}
+.relayAlbum button{background:#203957;border:1px solid #94b2ff35;gap:.65rem;padding:1.07rem .96rem;text-align:left;border-radius:.48rem;min-width:0}
+.relayAlbum button .aidFace,.relayResult .aidFace{width:4.7rem;height:4.7rem;display:block;border-radius:.65rem;transform:skew(-5deg);border:1px solid #85b8de;position:relative;overflow:hidden;flex:none}
+.relayAlbum button .aidFace:nth-child(2){margin-left:-1.62rem}
+.relayAlbum .ico{margin-left:auto;font-size:1.23rem;color:#aacaf1}
+.relayAlbum button strong{font-size:1.51rem;white-space:nowrap}
+.relayAlbum button em{font:600 1.34rem var(--digit);color:#b1ceff;gap:0;margin-top:.53rem}
+.relayAlbum button .stars{font-size:1.42rem}
+.relayResult{justify-content:center;font-size:1.85rem}
+.relayResult>div{gap:.9rem;color:#a6eaff}
+.relayEnd .rsGoals{margin-bottom:1.6rem}
+#controls #tag{position:absolute;bottom:13.58rem;right:1.1rem;width:8.08rem;--c:var(--partner);pointer-events:auto;box-shadow:0 .25rem .7rem #15213880}
+#controls #tag>div{position:absolute;inset:.54rem;overflow:hidden;border-radius:50%;background:#142542}
+#controls #tag:not(.ready)>div{opacity:.57}
+#controls #tag.sharp{--c:#ffdf49;scale:1.08;filter:drop-shadow(0 0 .82rem #ffe770)}
+#relayBar{position:absolute;top:14.5rem;left:50%;translate:-50%;width:31rem;padding:.45rem 1.31rem .84rem;background:linear-gradient(110deg,#0b1636ce,#101631f5 65%,#0b1636ce);color:#ddfaff;font-size:1.56rem;font-weight:700;--c:#a3eafa;clip-path:polygon(1.4% 0,100% 0,98.5% 100%,0 100%)}
+#relayBar>div{display:flex;justify-content:space-between}
+#relayBar>section{position:relative;margin-top:.35rem;height:.56rem;background:#425071}
+#relayBar i,#relayBar em{position:absolute;inset:0;background:var(--c);transform-origin:left center}
+#relayBar i{right:auto;width:var(--window);background:#ffdc55;z-index:1;opacity:.69}
+#relayBar.warning{color:#ffd8b5;--c:#ff8b60}
+#relayBar.sharp,#relayBar.perfect{background:linear-gradient(110deg,#ffe486,#ffda45);color:#251735;--c:#26244c}
+#relayBar.sharp i{opacity:0}
+#relayBar.sharp section{background:#eda82b}
+.isRelay #hint{bottom:10.5rem}
+.isRelay #notice{top:28%}
+@media(min-aspect-ratio:1001/1000) and (max-height:550px){
+  .relayKit .artIcon{width:7.6rem}
+  #box .relayKit p,#box .relaySetting p,.relaySetting strong,.relayRoom select{font-size:1.94rem}
+  #relayBar{font-size:2rem}
+  .relayAlbum{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .relayAlbum button strong{font-size:1.93rem}
+  .relayAlbum button em{font-size:1.65rem}
+}
+@media(max-aspect-ratio:1/1){
+  #relayBtn{position:absolute;top:6.34rem;right:calc(90vw - 14.54rem);width:14rem;white-space:nowrap;gap:.81rem;min-height:5.08rem;border-width:.15rem;padding:0 1.39rem}
+  #relayBtn b{font-size:1.88rem}
+  #relayBtn i{font-size:1.6rem}
+  .relayTeam,.relayAlbum{grid-template-columns:100%;gap:1.52rem}
+  .relayAlbum{grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem}
+  .relayAlbum button{padding:.97rem .67rem;gap:.57rem}
+  .relayAlbum button .aidFace{width:4.25rem;height:4.25rem}
+  .relayAlbum button .ico{display:none}
+  .relayAlbum button strong{font-size:1.65rem}
+  .relayAlbum button em{font-size:1.56rem}
+  .relayFace,.custom .relayFace{height:13rem}
+  .relayFace strong{font-size:4rem}
+  .relayKit{padding:1.3rem 1.69rem 1.56rem}
+  .relayKit .artIcon{width:9.1rem}
+  .relayKit small,.relayFace small,.relaySetting small{font-size:1.81rem}
+  .relayKit h3 em{font-size:1.98rem}
+  #rsBody .relayKit h3{font-size:2.73rem}
+  #box .relayKit p,#box .relaySetting p,.relaySetting strong{font-size:1.95rem}
+  .relayKit p{min-height:0}
+  .relayRoom select{font-size:1.85rem;min-height:5.13rem}
+  .relayOptions{flex:1}
+  .relayOptions select{min-height:4.49rem;flex:1}
+  #flipTeam{top:50%;left:92%;width:6.69rem;height:6.69rem}
+  .relaySetting{grid-template-columns:100%;gap:1.51rem;padding:1.43rem 1.56rem}
+  .relaySetting .rsTarget{padding:1.9rem 1.6rem .94rem}
+  .relaySetting .rsTarget b{margin:0}
+  .relayTrait{margin-bottom:1.16rem}
+  .relayRoom .rsCaption{flex-direction:row;align-items:center}
+  .relayRoom .rsCaption b{font-size:2rem}
+  .relayRoom .rsCaption span,.relayRoom .rsCaption strong{font-size:1.7rem}
+  .relayRoom .rsGoals,.relayEnd .rsGoals{gap:.41rem}
+  .relayRoom .rsGoals span,.relayEnd .rsGoals span{font-size:1.63rem;padding:.86rem .34rem}
+  #controls #tag{bottom:14.45rem;right:.65rem;width:9.3rem}
+  #relayBar{top:24.15rem;font-size:1.94rem;width:33.65rem;padding:.56rem 1.64rem 1.04rem}
+  .isRelay #hint{bottom:24rem;max-width:60%;left:42%}
+  .isRelay #notice{top:34%}
+  .relayResult{font-size:1.68rem;gap:.65rem}
+}
+
+
+#battle{isolation:isolate}
+#relayBar{z-index:5;pointer-events:none}
+body:has(#overlay:not([hidden])) #relayBar{display:none}
+.relayAlbum button>span:not(.aidFace){flex:1;min-width:0}
+.relayAlbum button strong{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.29}
+.relayAlbum button .ico{display:none}
+.relayAlbum button{padding:1.09rem .9rem;gap:.84rem}
+.relayAlbum button em{white-space:normal;flex-wrap:wrap}
+.relayAlbum .aidFace:nth-child(2){margin-right:.1rem}
+@media(max-aspect-ratio:1/1){
+  .relayAlbum button{display:grid;grid-template-columns:4.05rem 1fr;align-items:center;gap:.72rem .81rem;padding:1.11rem 1.07rem}
+  .relayAlbum button .aidFace:nth-child(2){margin:0}
+  .relayAlbum button>span:not(.aidFace){grid-column:1/-1;display:flex;flex-direction:column-reverse}
+  .relayAlbum button em{position:absolute;top:2.24rem;right:1.06rem;font-size:1.56rem;flex-direction:column;align-items:end;line-height:1.38;gap:.21rem;margin:0}
+  .relayAlbum button{position:relative}
+  .relayAlbum button strong{font-size:1.72rem;letter-spacing:-.018em}
+  .relayRoom .rsFoot{position:sticky;bottom:-2rem;z-index:3;background:#0f1e39f5;border-top:1px solid #789db94a;padding:1.25rem 0 1.66rem}
+  .relayEnd .actions #again{grid-column:1/-1}
+  .relayRoom .rsCaption{flex-wrap:wrap}
+  .relayRoom .rsCaption b span{display:block;margin-top:.32rem}
+}

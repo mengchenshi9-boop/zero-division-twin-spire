@@ -1,0 +1,446 @@
+/* Resonance hangar */
+#outfit #pathBtn{background:linear-gradient(120deg,#352461,#3c47a2 55%,#1068b9);color:#fff9df;border-color:#ffefb2;border-bottom-color:#fbd470;text-shadow:0 .14rem #37245b}
+#outfit #pathBtn i{color:#ffe983;filter:drop-shadow(0 0 .5rem #ffb228)}
+#outfit {gap:.88rem}
+#outfit button{padding-inline:1.42rem}
+#box.pathways{width:121rem;background:radial-gradient(ellipse at 21% -15%,#203e68,transparent 74%),linear-gradient(126deg,#101e38,#0a142c 75%);border-top-color:#8be7ff}
+.pathways .expTop{margin-bottom:1.6rem}
+.pathways .expTabs{margin-inline:3rem}
+.pathways .tab.selected{color:#ffde71;border-color:#ffde71;background:linear-gradient(transparent,#ffc14920)}
+.pathways button:not(:disabled):hover,#wireDialog button:not(:disabled):hover,#wire:hover{filter:brightness(1.22)}
+.rsCount,.rsPilot,.rsFaces,.rsCaption,.rsSplash,.rsSplash button,.rsSides b,.rsFoot,.rsFoot button,.rsButtons,.rsButtons button,.pairIcon,.rsEmit button,.rsDest button,.rsPick,.rsPick #reverse,.rsMilestone,.rsDonors button,.rsEchoCard,.rsEchoCard button,.rsCourtPaths button,.rsTiers button,.rsTiers button span,#courtRecipe,.rsGoals,.rsHalos,#viewHalo,.rsPrompt,.rsKey,.rsBrief>div,#wire,.rsReward,#artHud{display:flex;align-items:center}
+.rsCount{gap:.8rem;white-space:nowrap;color:#c4d3ee;font-weight:700}
+.rsCount b{font:900 italic 2.8rem/1 var(--digit);color:#ffe57a}
+.rsPilot{background:linear-gradient(90deg,#0d172caa 18%,#477fbd21);border:1px solid #7697d238;gap:2.25rem;padding:.9rem 1.8rem;border-radius:.72rem}
+.rsFaces{gap:.74rem;transform:skew(-6deg)}
+.rsFaces button{width:5.46rem;height:4.87rem;overflow:hidden;position:relative;isolation:isolate;border-radius:.45rem;border:.16rem solid #acd8ff65;opacity:.71;background:#1a2946}
+.rsFaces img{position:absolute;width:490%;left:var(--left);top:calc(var(--top)*1.115);max-width:none;transform:skew(6deg)}
+.rsFaces button[aria-pressed=true]{opacity:1;border-color:#ffe258;box-shadow:0 0 0 .26rem #ffe258,0 0 2.12rem #fff68433}
+.rsPilot>b{font:bold italic 2.3rem var(--digit);letter-spacing:.045em}
+.rsPilot>span{margin-left:auto;color:#aed5ef;white-space:nowrap;font-weight:bold;font-size:1.65rem}
+.rsCaption{margin:2rem 0 1.42rem;gap:2rem;justify-content:space-between;line-height:1.35}
+.rsCaption b,.rsHalos>b{font-size:1.93rem;color:#97ebff;letter-spacing:.026em}
+.rsCaption span,.rsFoot>span,#box .rsHint{color:#afc6e4;font-size:1.6rem}
+.rsGrid,.rsRecipe,.rsArena{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.78rem}
+.rsPath,.rsPick,.rsEchoCard,.rsEnemy,.rsSeed,.rsChange{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(139deg,#253f65,#152847 56%,#11203b);padding:1.85rem 1.94rem 1.95rem;border-radius:.82rem;border:1px solid #98caff44}
+.rsPath{display:flex;flex-direction:column}
+.rsPath:before,.rsEchoCard:before,.rsPick:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 5%,color-mix(in srgb,var(--glow) 15%,transparent),transparent 55%)}
+.pathways .tracked{border-color:#ffe67c;box-shadow:inset 0 0 0 .11rem #ffc935,0 0 1.4rem #ffe2471f}
+.artIcon,#box .chooseArt>.artIcon{display:block;flex:none;width:10rem;aspect-ratio:1;background-image:var(--sheet);background-size:405% 405%;background-position:var(--x) var(--y);border-radius:1rem;box-shadow:inset 0 0 0 .14rem #adfaff42,0 .5rem 1.72rem #06162b7d;background-color:#050e21}
+.rsSplash{gap:1.85rem}
+.rsSplash small,.rsNext{font:700 1.51rem var(--digit);color:#abe6ff;letter-spacing:.058em}
+#rsBody h3{font-size:2.59rem;line-height:1.36;letter-spacing:.04em;margin:.43rem 0}
+.rsSplash button{gap:.64rem;font-size:1.54rem;color:#ffe492;white-space:nowrap}
+.rsSplash button svg{width:1.2em;height:1.2em}
+.rsSplash button svg:last-child{width:.88em;margin-left:.35rem}
+#box .rsPath p,#box .rsEchoCard p,#box .rsPick p,#box .rsEnemy p{font-size:1.69rem;color:#e2efff;line-height:1.5;margin:1.37rem 0}
+.rsPath .rsSides{margin-top:auto}
+.rsSides{display:grid;gap:.8rem}
+.rsSides button,.rsButtons button,.rsEmit button,.rsDest button,#reverse,.rsDonors button,.rsEchoCard button,.rsCourtPaths button,.rsTiers button,.rsHalos button,#courtRecipe,#deferLink,#wire{background:#0d1b33a3;border:1px solid #7894bd50;border-radius:.5rem;transition:background .2s}
+.rsSides button{text-align:left;padding:.94rem 1.15rem}
+.rsSides b{gap:.71rem;margin-bottom:.6rem;font-size:1.75rem}
+.rsSides b em{margin-left:auto;color:#ffdb78;font-size:1.47rem;font-style:normal}
+.rsSides b i{justify-content:center;background:#a8bed9;color:#0a213c;font:900 italic 1.34rem var(--digit);width:2.1rem;height:2.1rem;transform:skew(-6deg);border-radius:.25rem}
+.rsSides button>span{display:block;color:#bdcff0;font-weight:500;font-size:1.54rem;line-height:1.42;min-height:4.36rem}
+#rsBody [aria-pressed=true],#wireDialog [aria-pressed=true]{box-shadow:inset 0 0 0 .11rem var(--c,#79ecff);background:#1248749e;border-color:var(--c,#79ecff)}
+.rsSides button[aria-pressed=true] b,.rsEchoCard button[aria-pressed=true],.rsButtons button[aria-pressed=true]{color:#83ebff}
+.rsSides button[aria-pressed=true] b i{background:#76ebff}
+.rsButtons{gap:1.12rem;margin-top:1.48rem;width:100%}
+.rsButtons button,.rsEchoCard button,#wire{flex:1;gap:.72rem;font-size:1.75rem;min-height:4.95rem;justify-content:center;white-space:nowrap;background:#284565}
+.rsButtons .ico,.rsEchoCard button .ico,.rsFoot .ico,#wire .ico,#viewHalo .ico{width:1.12em;height:1.12em}
+#rsBody .rsGold{color:#111f38;background:linear-gradient(110deg,#ffec7a,#ffcd24);border-color:#ffe163}
+.rsFoot{justify-content:space-between;gap:2rem;margin-top:1.84rem}
+.rsFoot button{gap:1rem;padding:1.18rem 2rem;background:#2a527c;border:1px solid #71a4d980;border-radius:.5rem;font-weight:900;white-space:nowrap;color:#e6fbff}
+.pairIcon{gap:.85rem;justify-content:center}
+.pairIcon i{background:#0d1933;border:1px solid color-mix(in srgb,currentColor 73%,transparent);color:var(--ca);padding:.57rem;box-shadow:inset 0 0 .93rem color-mix(in srgb,currentColor 15%,transparent);border-radius:.78rem;transform:skew(-5deg);font-size:2.12rem}
+.pairIcon i:last-child{color:var(--cb)}
+.pairIcon>.ico{font-size:1.13rem;color:#a7c4e5}
+.rsEmit,.rsDonors,.rsCourtPaths,.rsTiers,.rsDest{display:grid;gap:.85rem;grid-template-columns:repeat(11,minmax(0,1fr))}
+.rsEmit button,.rsDest button,.rsDonors button,.rsCourtPaths button,.rsTiers button{background:#213754;gap:.88rem;justify-content:center;font-size:1.72rem;min-height:5.7rem}
+.rsEmit button svg,.rsDest button>svg:first-child{color:var(--c);width:1.33em;height:1.33em}
+.rsRecipe,.rsArena{grid-template-columns:1.3fr 1fr;margin:1.65rem 0}
+.rsDest,.rsTiers{grid-template-columns:repeat(2,minmax(0,1fr));gap:.93rem}
+.rsDest button{justify-content:flex-start;gap:1.51rem;padding:.97rem 1.73rem;text-align:left}
+.rsDest button>svg:first-child{font-size:2.19rem}
+.rsDest button>svg:last-child{margin-left:auto;color:var(--sun);font-size:1.42rem}
+.rsDest small,.rsDonors small,#courtRecipe small{display:block;color:#b9cde3;font-size:1.47rem;margin-top:.38rem;font-weight:500}
+.rsPick{flex-direction:column;justify-content:center;padding:2.33rem}
+.rsPick .pairIcon i{font-size:3.34rem;padding:1rem}
+#rsBody .rsPick h3{font-size:3rem;margin:1.47rem 0 .4rem}
+.rsPick strong{color:#9eeaff;font-size:1.84rem}
+.rsPick #reverse{color:#9fdaff;gap:.96rem;font-size:1.63rem;padding:.88rem 2rem;margin-bottom:.4rem}
+.rsMilestone,.rsHalos{justify-content:space-between;gap:1.45rem;margin-top:1.23rem;background:#16294a;padding:1.09rem 1.75rem;border-radius:.55rem;color:#a7bdd5;font-size:1.58rem}
+.rsMilestone span{font-weight:bold;color:#fff}
+.earned{color:#ffe484}
+#box .rsHint{margin-top:1.3rem}
+.rsDonors{grid-template-columns:repeat(7,minmax(0,1fr))}
+.rsDonors button{padding:1.3rem .16rem;text-align:left;gap:1.13rem}
+.rsDonors .artIcon,.echoLabel .artIcon{width:4.72rem}
+.echoLabel{gap:1.07rem;justify-content:flex-start;margin-top:2.45rem}
+.rsEchoCard{flex-direction:column;text-align:center;padding-top:2.6rem}
+.rsEchoCard .artIcon{width:11.5rem;margin-bottom:1.23rem}
+.rsEchoCard button{width:100%;flex:none;margin-top:auto}
+.rsArena{grid-template-columns:1fr 1.18fr}
+.rsSeed,.rsEnemy{display:flex;flex-direction:column;gap:1.55rem}
+.rsCourtPaths,.rsTiers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rsCourtPaths button{padding:.91rem .23rem;font-size:1.65rem}
+.rsCourtPaths .artIcon{width:4.72rem}
+.rsSeed .rsSides button span{min-height:0}
+.rsSeed .rsSides button{padding:1.25rem}
+#courtRecipe{padding:1.3rem 1.67rem;gap:1.5rem;text-align:left;margin-top:auto;font-size:1.8rem}
+#courtRecipe>.ico{margin-left:auto;color:#72e5ff;font-size:1.28rem}
+.rsTiers button{flex-direction:column;color:#fff;padding:1.06rem .4rem}
+.rsTiers button span{gap:.75rem;font-size:1.73rem}
+.rsTiers button .ico{color:var(--c);width:1.13em;height:1.13em}
+.rsTarget{position:relative;isolation:isolate;overflow:hidden;border-radius:.46rem;box-shadow:0 .23rem 0 var(--c);padding:4.3rem 1.77rem 1.62rem;font-weight:bold;text-shadow:0 2px 6px #061532}
+.rsTarget>div{position:absolute;inset:0;z-index:-1;background:linear-gradient(60deg,#0d183b 0%,#0c1a3277,transparent)}
+.rsTarget .mapArt{background-size:200% auto}
+#rsBody .rsTarget h3{font-size:3.18rem}
+#box .rsEnemy p{margin:0}
+.rsGoals{justify-content:space-between;gap:.97rem;margin-top:auto}
+.rsGoals span{border-radius:.29rem;padding:.82rem .51rem;font-weight:bold;color:#bfd1e9;background:#06172894;text-align:center;flex:auto;white-space:nowrap;font-size:1.59rem}
+.rsGoals .earned{background:#674a238c;color:#ffe277}
+.rsHalos button{padding:.94rem 1.88rem;font-size:1.68rem;color:#e7f1ff}
+#viewHalo{gap:.73rem;color:#83e8ff}
+
+
+/* Draft, rewiring and battle feedback */
+#box.pathDraft{width:104rem;overflow:auto;scrollbar-width:thin;touch-action:pan-y;padding:2rem 1.7rem}
+#box.pathDraft.amount2{width:78rem}
+.pathDraft .panelTitle{margin-bottom:1.65rem}
+.rsPrompt{font-size:1.83rem;justify-content:center;gap:1.4rem;color:#e4f2ff;margin:1.7rem 0;text-shadow:0 1px 4px #0c122c}
+.rsPrompt span{background:#0b1d37ad;padding:.8rem 1.59rem;border-radius:.52rem}
+#deferLink{white-space:nowrap;padding:1rem 1.69rem;font-size:1.69rem;color:#a6eaff;background:#254767}
+.rsChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.92rem}
+.amount2 .rsChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card.chooseArt{--tint:var(--c);width:auto;height:auto;min-height:34rem;gap:1.65rem;padding:1.98rem}
+.card.chooseArt.chosen{--tint:#ffe05e}
+.rsKey{justify-content:space-between;color:var(--tint)}
+.rsKey b{font-size:1.65rem}
+.rsKey kbd{color:#fff;line-height:1;padding:.38rem .84rem;border-radius:.36rem;background:#0c193a91;border:1px solid #b0d4fb4f;font-size:1.7rem}
+#box .chooseArt>.artIcon{height:auto;width:13.32rem;margin:0;transform:none;position:static;border:none;align-self:center}
+#box .chooseArt p{margin:.71rem 0}
+.chooseArt .rsNext{color:#fede96;letter-spacing:normal}
+.chooseArt small{font-size:1.65rem;line-height:1.45}
+.fusion .chooseArt{gap:1rem;min-height:23rem}
+.fusion .pairIcon{margin:1rem auto}
+.fusion .pairIcon i{font-size:3.5rem;padding:.95rem}
+#box.fusion.amount6,#box.fusion.amount12{width:125rem}
+.fusion.amount12 .rsChoices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fusion:not(.amount2) .chooseArt{min-height:0;display:grid;grid-template-columns:auto 1fr;gap:1rem 1.31rem;padding:1.59rem}
+.fusion:not(.amount2) .rsKey,.fusion:not(.amount2) small{grid-column:1/-1}
+.fusion:not(.amount2) .pairIcon{gap:.42rem;margin:0;flex-direction:column}
+.fusion:not(.amount2) .pairIcon i{font-size:1.84rem;padding:.52rem}
+.fusion:not(.amount2) .pairIcon>.ico{transform:rotate(90deg);font-size:.81rem}
+.fusion:not(.amount2) h3{font-size:2.16rem}
+#box.fusion:not(.amount2) .chooseArt p{margin-bottom:0;font-size:1.57rem}
+.fusion.amount12 h2{font-size:3.22rem}
+.fusion.amount12 .chooseArt{padding:1.23rem;gap:.75rem}
+.fusion.amount12 .panelTitle,.fusion.amount12 .rsPrompt{margin:0 0 .86rem}
+.fusion.amount12 .rsChoices{gap:1.27rem}
+.fusion.amount12 small{padding-top:.7rem}
+.rsBrief,.rsReward{padding:1.46rem 1.78rem;background:linear-gradient(110deg,#214363,#152c48);border:1px solid #8accf952;margin:1.5rem 0;border-radius:.56rem;text-align:left}
+.rsBrief>div,.rsReward{gap:1.58rem}
+.rsBrief>div+div{margin-top:1rem}
+.rsBrief .artIcon,.rsReward .artIcon{width:5.92rem}
+.rsBrief .pairIcon{gap:.35rem;min-width:5.92rem}
+.rsBrief .pairIcon i{padding:.27rem;font-size:1.34rem}
+.rsBrief .pairIcon>.ico{font-size:.65rem}
+.rsBrief b,.rsReward b{color:#96eaff;font-size:1.84rem}
+#box .rsBrief p,#box .rsReward p,.rsChange p{font-size:1.57rem;line-height:1.55;margin:.22rem 0}
+#wire{width:100%;margin-bottom:1.45rem;color:#ffe383;background:linear-gradient(105deg,#504331,#243952);border-color:#f6ca656b}
+#wire:disabled{opacity:.6}
+#wireDialog{width:79rem;max-width:93vw}
+#wireDialog .rsTiers{display:flex;gap:1.1rem;margin-bottom:1.85rem}
+#wireDialog .rsTiers button{flex:1}
+#wireDialog .rsDest{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+#wireDialog .rsChange{margin-top:1.45rem}
+#wireDialog .rsChange b{color:#7becff;font-size:1.84rem}
+#box.courtEnd{width:84rem}
+#box.courtEnd .act{padding-inline:1.61rem;min-width:0;flex:1}
+#box.courtEnd .rsGoals{margin:1rem 0 1.5rem}
+#artHud{gap:.73rem;position:absolute;left:3.65rem;bottom:14.32rem;text-shadow:0 1px 2px #0b1933;color:#fff;filter:drop-shadow(0 .17rem .34rem #0512336e)}
+#artHud .artIcon{width:4.17rem;border-radius:.42rem}
+#artHud>div{display:flex;flex-direction:column;gap:.37rem;background:#091733d9;min-width:11.27rem;padding:.52rem 1rem;border-radius:.41rem}
+#artHud b{font-size:1.53rem;letter-spacing:.04em}
+#artHud>div i{height:.46rem;border-radius:1rem;background:#50678a}
+#artHud em{display:block;width:100%;height:100%;background:var(--glow);transform-origin:0 100%}
+#artHud small{position:relative;background:#0a1c3ad9;color:var(--c);border:1px solid var(--c);padding:.66rem;font-size:1.78rem;border-radius:.44rem}
+#artHud small em{position:absolute;inset:0;background:#06122ec4}
+@media(pointer:coarse){
+  #artHud{top:31rem;bottom:auto;left:3.5rem}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:550px){
+  #outfit{gap:.64rem}
+  #outfit button{gap:.58rem;font-size:2.06rem;padding:0 1.05rem}
+  #box.pathways{width:136rem}
+  .rsSides button>span,#box .rsHint,.rsCaption span,.rsFoot>span,#box .rsBrief p{font-size:1.89rem}
+  .rsSides b,.rsButtons button,#box .rsPath p,#box .rsEchoCard p,#box .rsPick p,#box .rsEnemy p,.rsDest button,.rsFoot button,.rsDonors button{font-size:2.12rem}
+  .rsTiers button span,.rsCourtPaths button,.rsGoals span,.rsDonors small,.rsDest small{font-size:1.86rem}
+  #box .chooseArt p,#box.fusion:not(.amount2) .chooseArt p{font-size:2.19rem}
+  .rsKey b,.chooseArt small,.rsNext,.rsPrompt{font-size:1.93rem}
+  #box.fusion.amount12 .rsChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-aspect-ratio:1/1){
+  #outfit{width:min(94%,76rem);gap:.52rem}
+  #outfit button{padding:0 .61rem;gap:.45rem;font-size:1.61rem}
+  #outfit button:not(#pathBtn) i{display:none}
+  #outfit #pathBtn i{font-size:1.27rem}
+  #box.pathways{width:min(94vw,80rem);padding:0 1.72rem 2rem}
+  .pathways .expTabs{margin:0}
+  .pathways .tab{padding:.4rem .54rem;font-size:1.82rem;gap:.58rem}
+  .pathways .tab .ico{font-size:1.55rem}
+  .pathways .expTop{grid-template-columns:1fr auto auto;gap:.96rem 1.1rem;padding:.96rem 0 .49rem;margin-bottom:1.09rem;position:sticky;top:0;background:#162d4c;z-index:6}
+  .pathways .heading h2{font-size:3rem}
+  .rsCount{font-size:1.56rem}
+  .rsPilot{flex-wrap:wrap;padding:.86rem;gap:1rem}
+  .rsFaces{width:100%;justify-content:space-between;gap:.5rem}
+  .rsFaces button{height:auto;aspect-ratio:1;flex:1}
+  .rsPilot>b{font-size:2rem;padding-left:.15rem}
+  .rsPilot>span{font-size:1.61rem}
+  .rsGrid,.rsArena,.rsRecipe{grid-template-columns:100%;gap:1.39rem}
+  .rsCaption{margin:1.58rem 0 1.23rem;gap:.38rem;align-items:flex-start;flex-direction:column}
+  .rsCaption span,.rsFoot>span,#box .rsHint{font-size:1.8rem}
+  .rsPath{display:grid;grid-template-columns:1fr;gap:1.23rem;padding:1.66rem}
+  .rsPath .artIcon,.rsEchoCard .artIcon{width:9.33rem}
+  #box .rsPath p,#box .rsEchoCard p,#box .rsPick p,#box .rsEnemy p{font-size:1.94rem;margin:0}
+  #rsBody h3{font-size:2.71rem;margin:.52rem 0}
+  .rsSplash small,.rsSplash button,.rsDest small,#courtRecipe small{font-size:1.79rem}
+  .rsSides{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.08rem}
+  .rsSides button{padding:1.05rem .93rem}
+  .rsSides b{font-size:1.86rem;gap:.66rem;flex-wrap:wrap}
+  .rsSides b em{font-size:1.45rem}
+  .rsSides button>span{font-size:1.78rem;min-height:7.3rem}
+  .rsButtons{margin:0}
+  .rsFoot{gap:1.23rem}
+  .rsFoot button,.rsButtons button,.rsEchoCard button,#wire{min-height:5.54rem;font-size:2rem}
+  .rsEmit{grid-template-columns:repeat(6,minmax(0,1fr));gap:.62rem}
+  .rsEmit button,.rsCourtPaths button,.rsDonors button{flex-direction:column;font-size:1.73rem;gap:.51rem;padding:.77rem .27rem}
+  .rsDest button{font-size:1.91rem;gap:1rem;padding:.93rem}
+  .rsDest button>svg:first-child{font-size:1.67rem}
+  .rsDest button>svg:last-child{display:none}
+  .rsPick{gap:.92rem;padding:1.51rem}
+  .rsPick .pairIcon i{font-size:2.62rem}
+  #rsBody .rsPick h3{font-size:2.42rem;line-height:1.16;margin:0}
+  .rsPick strong{font-size:1.71rem}
+  #box .rsPick p{font-size:1.79rem}
+  .rsPick #reverse{font-size:1.77rem}
+  .rsMilestone{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:1.67rem;gap:.65rem}
+  .rsMilestone span,.rsHalos>b{grid-column:1/-1}
+  .rsDonors{gap:.47rem}
+  .rsDonors button{text-align:center;font-size:1.29rem}
+  .rsDonors small{font-size:1.5rem}
+  .rsDonors .artIcon{width:4.46rem}
+  .echoLabel{flex-direction:row;align-items:center;gap:1rem}
+  .rsEchoCard{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;text-align:left;padding:1.5rem}
+  .rsEchoCard button{grid-column:1/-1}
+  .rsEchoCard .artIcon{margin:0}
+  .rsEnemy,.rsSeed{padding:1.28rem}
+  .rsSeed .rsSides button{padding:1.1rem}
+  #courtRecipe{font-size:1.8rem;padding:1.16rem;gap:1.1rem}
+  .rsGoals{gap:.63rem}
+  .rsGoals span{white-space:normal;font-size:1.71rem;flex:1;padding:.8rem .37rem}
+  .rsHalos{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;text-align:center}
+  .rsHalos button,#viewHalo{font-size:1.8rem;white-space:nowrap;padding:1.19rem 1rem}
+  #viewHalo{grid-column:1/-1;justify-content:center}
+  #box.pathDraft,#box.pathDraft.amount2{width:min(94vw,73rem);padding:.96rem}
+  .pathDraft .panelTitle{margin-bottom:1.32rem}
+  .pathDraft h2{font-size:3.52rem}
+  .rsPrompt,.fusion.amount12 .rsPrompt{font-size:1.75rem;flex-wrap:wrap;gap:.85rem;margin:1.15rem 0}
+  .rsChoices,.amount2 .rsChoices,.fusion.amount12 .rsChoices{grid-template-columns:1fr;gap:1.26rem}
+  #box.pathDraft .chooseArt{display:grid;grid-template-columns:auto 1fr;min-height:0;padding:1.53rem 1.62rem;gap:.92rem 1.32rem}
+  #box.pathDraft .chooseArt .rsKey{grid-column:1/-1}
+  #box .chooseArt>.artIcon{width:9.1rem}
+  .rsKey b,.rsNext,.rsKey kbd{font-size:1.72rem}
+  #box.pathDraft .chooseArt p{font-size:1.9rem;margin:.54rem 0}
+  #box.pathDraft .chooseArt h3{font-size:2.3rem}
+  .chooseArt small{grid-column:1/-1;padding:.69rem 0 0;font-size:1.74rem;border-top:1px solid #ccdeff30}
+  .fusion.amount2 .pairIcon{margin:0;flex-direction:column;gap:.43rem}
+  .fusion.amount2 .pairIcon i{font-size:2rem;padding:.56rem}
+  .fusion.amount2 .pairIcon>.ico{transform:rotate(90deg);font-size:1rem}
+  #artHud{top:auto;bottom:4rem;left:2.36rem;transform-origin:left bottom;transform:scale(.87)}
+  #box .rsBrief p,#box .rsReward p,.rsChange p{font-size:1.84rem}
+  .rsBrief b,.rsReward b,.rsChange b{font-size:1.96rem}
+  #wireDialog .rsDest{grid-template-columns:1fr 1fr}
+  #wireDialog .rsDest button{font-size:1.7rem}
+  #wireDialog .rsDest button small{font-size:1.55rem}
+  #wireDialog .actions button{padding-inline:1rem;min-width:0;flex:1;font-size:1.88rem}
+  #box.courtEnd .actions{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+}
+
+@media(min-aspect-ratio:1001/1000) and (pointer:fine), (min-aspect-ratio:1001/1000) and (min-height:551px) {
+  #box.pathways{padding-block:1.94rem 2rem;width:123rem}
+  .pathways .rsCaption{margin:1.56rem 0 1.24rem}
+  .rsPath{padding:1.55rem 1.71rem 1.77rem}
+  .rsPath .rsSides button{padding:.78rem 1.05rem}
+  #box .rsPath p{margin:1.05rem 0}
+  .rsPath .rsSides b{margin-bottom:.34rem}
+  .rsFoot{margin-top:1.18rem}
+  .rsDest button{padding:.72rem 1.38rem}
+  .rsPick{padding:1.62rem 2.2rem}
+  .rsRecipe{margin:1.18rem 0}
+  #box .rsPick p{margin:.97rem 0}
+  .pathways .rsPilot{padding:.68rem 1.56rem}
+  .rsPick #reverse{margin-bottom:.22rem}
+  .pathways .rsEmit button{min-height:5.2rem}
+}
+.rsTarget:after{position:absolute;inset:0;background:linear-gradient(47deg,#051638cd,#18284090 42%,transparent);content:'';pointer-events:none;z-index:-1}
+
+.rsPaused{grid-column:1/-1;min-width:0}
+.rsPaused .rsBrief{margin:0}
+#box.pause .tools,#box.pause .actions,#box.pause .panelTitle{flex:none}
+
+.rsSwitch,.rsSymbol{display:flex;align-items:center;justify-content:center;gap:1.26rem}
+.rsSwitch button{color:#d9e9ff;padding:1.14rem 2rem;border-radius:.4rem;background:#213961;font-size:1.83rem;border:1px solid #83a5c53f}
+.rsSwitch button[aria-pressed=true]{color:#ffe279;border-color:#ffe279;background:#392d47}
+.rsBranchNote{text-align:center;margin:1rem 0 1.69rem;color:#c5f1ff;font-weight:bold}
+.rsBest{font-size:1.49rem;color:#b6cfee;margin-top:1.11rem;display:block}
+#box .rsSymbol{margin:0 auto;position:static;transform:none;color:var(--c)}
+#box.surge .chooseArt{min-height:29rem}
+@media(max-aspect-ratio:1/1){
+ #box.surge .chooseArt{min-height:0}
+ .rsSwitch{gap:.67rem}
+ .rsSwitch button{font-size:1.7rem;padding:1rem 1.2rem}
+ .rsBest{margin:0}
+}
+
+.rsDuet{display:block;margin-bottom:1.67rem;color:#a9c1e7;font-weight:bold;font-size:1.51rem}
+.rsDuet.earned{color:#ffe77c}
+#cut.duetCut{width:100%;height:17.4%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);background:linear-gradient(108deg,var(--glow) 50%,#ffea8b 50%)}
+#cut.duetCut>div{right:44%;background-position-x:72%}
+#cut.duetCut>strong{font-size:3.99rem;padding-left:4rem}
+#cut.duetCut aside{position:absolute;right:0;top:.59rem;bottom:.59rem;width:52%;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%);background-color:#26365c;background-size:100%,100% auto;background-position:center,center var(--facey);background-repeat:no-repeat;isolation:isolate;display:flex;flex-direction:column;align-items:end;justify-content:end;padding:.31rem 4.2rem;text-shadow:0 .14rem .65rem #000}
+#cut.duetCut aside:before{position:absolute;inset:0;background:linear-gradient(99deg,#07153066,transparent 39%,#02143358);content:'';z-index:-1}
+#cut.duetCut aside span{font:900 italic 1.88rem/1.56 var(--digit);color:var(--c);letter-spacing:.045em}
+#cut.duetCut aside b{font:1000 italic 4rem/1.28 "Microsoft YaHei",sans-serif;letter-spacing:.05em}
+#cut.duetCut.on{animation-name:duetCut}
+@keyframes duetCut{0%,100%{transform:skewY(-2.85deg) scaleY(.01);opacity:0}13%,80%{transform:skewY(-2.85deg) scaleY(1);opacity:1}}
+@media(max-aspect-ratio:1/1){
+ #cut.duetCut{height:min(11.32vh,15rem);top:20.5%}
+ #cut.duetCut>div{background-size:145% auto}
+ #cut.duetCut aside{padding:.51rem 1.14rem;background-size:100%,145% auto;background-position:center,var(--face) var(--facey)}
+ #cut.duetCut aside b,#cut.duetCut>strong{padding:0;font-size:2.45rem;letter-spacing:.02em}
+ #cut.duetCut>strong{padding:.36rem 2rem .6rem 1.35rem}
+ #cut.duetCut aside span,#cut.duetCut>strong small{font-size:1.42rem;letter-spacing:0}
+ .rsDuet{margin:1rem 0 0;font-size:1.83rem}
+}
+
+.rsEchoCard .rsButtons{margin-top:auto}
+.rsEchoCard .rsButtons button{min-width:0;flex:1;width:auto}
+#cut.duetCut aside{background-size:100%,115% auto;background-position:center,right var(--facey)}
+@media(min-aspect-ratio:1001/1000){
+  .rsEchoCard{padding:1.78rem 1.48rem 1.52rem}
+  .rsEchoCard .artIcon{width:9.52rem;margin-bottom:.91rem}
+  #box .rsEchoCard p{margin:.83rem 0}
+  .rsDonors button{padding:.97rem .11rem}
+  .rsEchoCard .rsDuet{margin-bottom:1.19rem}
+  .pathways.page2 .rsCaption{margin:.99rem 0 1.04rem}
+  .rsEchoCard .rsButtons button{font-size:1.63rem}
+}
+@media(max-aspect-ratio:1/1){
+  .rsEchoCard .rsButtons{grid-column:1/-1}
+  .rsEchoCard .rsButtons button{grid-column:auto;font-size:1.83rem}
+  #cut.duetCut aside{background-size:100%,150% auto;background-position:center,right var(--facey)}
+}
+
+.rsBuild{display:flex;align-items:center;gap:.77rem;line-height:1.5;font-size:1.54rem;color:#a0dbff;padding:.71rem .26rem .32rem;white-space:nowrap}
+.rsBuild svg{width:1.12em;height:1.12em}
+.rsBuild svg:last-child{margin-left:auto;font-size:1.26rem}
+.rsBuild .rsBest{margin:0;font-size:1.42rem;color:#bdcce0;font-weight:500;white-space:normal}
+#buildDialog{width:66rem;max-width:94vw}
+.presetInfo{margin:1.41rem 0;padding:1.47rem 1.87rem;background:#0a1e3aae;border:1px solid #7693c448;border-radius:.74rem}
+.presetInfo strong{color:#85e6ff;font-size:2.04rem}
+.presetInfo>div{display:flex;justify-content:space-between;align-items:center;gap:1.24rem}
+.presetInfo p{margin:.67rem 0 .23rem;font-size:1.74rem;color:#edeff7}
+@media(min-aspect-ratio:1001/1000){
+  .rsPath .rsButtons{margin-top:.62rem}
+  .rsPath .rsSplash .artIcon{width:9.1rem}
+  .rsPath .rsSides button>span{min-height:4.3rem}
+  #box .rsPath p{margin:.84rem 0}
+  .rsPath .rsSides{gap:.66rem}
+}
+@media(max-aspect-ratio:1/1){
+  .rsBuild{font-size:1.85rem;padding:1rem 0}
+  .rsBuild .rsBest{font-size:1.62rem}
+  .presetInfo>div{flex-wrap:wrap}
+  .presetInfo p,#buildDialog>p{font-size:1.92rem}
+  #buildDialog .act{font-size:1.8rem;padding:1.16rem 1.35rem;min-width:0}
+}
+
+.rsFinal{display:flex;align-items:center;color:#ffe291;gap:.71rem;margin-top:.63rem;padding:.36rem .26rem;font-size:1.58rem}
+.rsFinal .ico{width:1.21em;height:1.21em}
+.rsFinal .ico:last-child{margin-left:auto;font-size:1.32rem}
+#finDialog{width:61rem;max-width:94vw}
+#finDialog .rsSplash{display:flex;align-items:center;background:#0f1f38ab;padding:1.6rem;border-radius:.65rem}
+#finDialog .rsSplash p{margin:.81rem 0 0;font-size:1.72rem}
+#finDialog .rsSplash strong{color:#ffe785}
+#syncMeter{display:grid;align-items:center;gap:.35rem;background:#141933d9;color:#ffe19e;padding:.5rem .78rem;border:1px solid #fed87d77;border-radius:.5rem;min-width:10.51rem}
+#syncMeter strong{font-size:1.46rem;white-space:nowrap}
+#syncMeter span{display:flex;gap:.235rem}
+#syncMeter span i{height:.47rem;flex:1;transform:skew(-13deg);background:#4c5f76}
+#syncMeter .lit{background:#ffcb68;box-shadow:0 0 .4rem #ffed76}
+#syncMeter.cast,#syncMeter.primed{color:#352241;background:#ffe376;filter:drop-shadow(0 0 .65rem #ffcb46);text-shadow:none}
+#syncMeter.primed .lit{background:#ff8a25}
+#syncMeter.cast i{background:#f4a029}
+@media(min-aspect-ratio:1001/1000){
+ .rsPath .rsBuild{padding:.37rem .26rem .03rem}
+ .rsPath .rsSides button>span{min-height:3.96rem}
+ #box.pathways.page0{padding-top:1.48rem;padding-bottom:1.46rem}
+ .page0 .rsCaption{margin:.98rem 0 .92rem}
+ .page0 .rsPath .rsButtons{margin-top:.82rem}
+ .page0 .rsPath{padding-block:1.33rem}
+ .page0 .rsPath .rsSides button{padding-block:.62rem}
+ .page0 .rsPath .rsSplash .artIcon{width:8.59rem}
+}
+@media(max-aspect-ratio:1/1){
+ .rsFinal{margin-top:0;font-size:1.92rem}
+ #finDialog .rsSplash p,#finDialog>p{font-size:1.89rem}
+ #syncMeter{min-width:11.55rem}
+ #syncMeter strong{font-size:1.75rem}
+ #artHud{max-width:68vw}
+ #artHud b{white-space:nowrap}
+}
+
+#rsBody #chordBook{background:#1b304e;color:#92e6ff;font-size:1.63rem;margin-left:auto}
+.rsCarryHint{color:#ffe396;font-weight:bold;text-align:center;margin:0 auto 1.68rem;text-shadow:0 .17rem .54rem #06172e}
+#box.surge .rsChoices{margin-top:1rem}
+#box.surge .rsBranchNote{margin:.84rem 0 1.3rem}
+#box.surge .chooseArt{min-height:29rem;gap:.92rem}
+#chordDialog{width:116rem;max-width:94vw}
+.chordPick,.chordPick strong{display:flex;align-items:center;gap:1.29rem}
+.chordPick{position:sticky;z-index:1;top:-2.8rem;background:#102441;padding:1.34rem 1.92rem;border-radius:.62rem;border:1px solid #a9cdfb38}
+.chordPick>div{flex:1}
+.chordPick>em{font:900 2.9rem var(--digit);color:#ffdc61}
+.chordPick strong{color:#ffe78b;font-size:1.94rem}
+#chordDialog .chordPick p{font-size:1.61rem;line-height:1.44;margin:.66rem 0 0}
+#chordDialog .chordHint{font-size:1.71rem;color:#b5daf8;margin:1.28rem 0 1.51rem;line-height:1.44}
+#autoBurst[aria-pressed=true]{background:#654919;color:#ffdc6c;box-shadow:inset 0 0 0 1px #ffdd6680}
+.pickTools{display:flex;gap:1.36rem}
+.pickTools button{flex:1;display:flex;align-items:center;justify-content:center;background:#254766;padding:1.09rem .56rem;gap:.97rem;border-radius:.4rem;font-size:1.8rem;color:#a7edff;border:1px solid #92e4ff44}
+.pickTools #tryChord{background:linear-gradient(108deg,#ffe992,#ffcf3b);color:#101e38}
+.pickTools [aria-pressed=true]{color:#ffdf84;background:#4d3d3d;border-color:#ffe695}
+#chordDialog .pinAdvice{font-size:1.62rem;line-height:1.43;color:#9bdff4;margin:.95rem 0 1.36rem}
+#chordDialog h3{margin:1.44rem 0 1rem;color:#a8dfff;font-size:1.9rem}
+.chordOptions{grid-template-columns:repeat(8,minmax(0,1fr));gap:.78rem}
+#chordDialog .chordOptions button{font-size:1.53rem;padding:.92rem .68rem;gap:.77rem;justify-content:center;background:#132643}
+#chordDialog .chordOptions button small{font-size:1.37rem}
+#chordDialog .chordOptions button .earned{color:#ffe284}
+#chordDialog .chordOptions button .ico{font-size:1.52rem;color:#a2ceff}
+#chordDialog .chordOptions [aria-pressed=true]{border-color:#ffe687;background:#473847;color:#ffe281}
+#chordDialog .chordOptions button:hover{filter:brightness(1.35)}
+@media(max-aspect-ratio:1/1){
+  #rsBody #chordBook{font-size:1.74rem;margin:0}
+  .chordOptions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #chordDialog .chordOptions button{font-size:1.72rem;padding:.8rem .21rem;gap:.44rem;flex-direction:column}
+  #chordDialog .chordOptions button small{font-size:1.62rem}
+  .pickTools button{min-height:5.7rem;font-size:2rem}
+  #chordDialog .pinAdvice{font-size:1.84rem}
+  .chordPick{position:sticky;top:-1.89rem;gap:.71rem;padding:1.07rem 1.24rem}
+  #chordDialog .chordPick p,#chordDialog .chordHint{font-size:1.81rem}
+  .chordPick strong{font-size:2.04rem}
+  #box.surge .chooseArt{min-height:0}
+  .rsCarryHint{font-size:1.73rem}
+  .rsCarry{flex-wrap:wrap}
+  .rsCarry button{padding:.96rem}
+  .isRelay #climate{white-space:normal}
+}

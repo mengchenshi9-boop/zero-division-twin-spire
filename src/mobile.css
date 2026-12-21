@@ -1,0 +1,128 @@
+@media(min-aspect-ratio:21/10){
+  #menu{--pad:7vw}
+  #splash img{object-position:69% 28%}
+}
+@media(max-aspect-ratio:5/4) and (min-aspect-ratio:1/1){
+  #splash img{object-position:59% 35%}
+  #bio{top:44%;font-size:1.2em}
+  .wash{background:linear-gradient(90deg,#f4fafff7,#f5fbffe0 21%,#f6fbff00 53%)}
+  #deck,#launch{bottom:10%}
+}
+@media(pointer:coarse){
+  #controls kbd,.cardtop kbd{display:none}
+  #inventory{bottom:auto;top:11rem;transform:scale(.76);transform-origin:0 0}
+  #controls{right:6rem;bottom:8.4rem;transform:scale(1.2);transform-origin:right bottom}
+  #hint{font-size:1.85rem}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:550px){
+  nav button,#topright button{height:6.75rem;min-width:6.75rem;font-size:2.2rem}
+  #lab b{font-size:2.7rem}#lab span{font-size:2.12rem}
+  .skillrow p{font-size:2.12rem}
+  .skillrow label{font-size:1.87rem}
+  .skillrow h3{font-size:2.85rem}
+  #launch{transform:skew(-10deg) scale(1.09);transform-origin:right bottom}
+  #deck{transform:skew(-9deg) scale(1.08);transform-origin:left bottom}
+  #box.levelup{width:116rem}
+  .card{height:40rem}
+  #box .card p{font-size:2.38rem}
+  .card small{font-size:2rem}
+  .card h3{font-size:3rem}.cardtop span,.steps{font-size:2.2rem}
+  .card>i{margin:.25rem 0 1.2rem}
+  #box:not(.levelup){font-size:2.2rem;width:92rem}
+  #box p,#box .entry p,.rule b,.boost b,.record span{font-size:2.28rem}
+  .act{font-size:2.45rem;min-height:6.8rem}
+  .panelTitle button{width:6.5rem;font-size:2.65rem}
+}
+@media(max-aspect-ratio: 1/1){
+  :root{font-size:min(1.82vw,1.05vh)}
+  #menu{--pad:6.2vw}
+  header{left:5%;right:5%;top:max(2.1%,env(safe-area-inset-top))}
+  .logo{gap:.23rem;filter:drop-shadow(0 0 .45rem #fff)}
+  .logo svg{height:4.5rem}.logo strong{font-size:2.65rem;letter-spacing:0}.logo small{font-size:.8rem;letter-spacing:.24rem}
+  nav{gap:.74rem;transform:skew(-5deg)}
+  nav button{height:5rem;min-width:5rem;font-size:1.92rem}
+  #lab{padding:0 .9rem;gap:.38rem;margin:0}
+  #lab span,#lab i:last-child,nav .full{display:none}
+  #lab b{font-size:1.94rem}
+  #splash{height:65%;width:100%}
+  #splash img{object-position:71% 50%}
+  .wash{background:linear-gradient(#ebf6ffbf,transparent 14%,transparent 37%,#edf7ff84 48%,#eff9ff 63%,#e0efff),linear-gradient(65deg,#f4faff 21%,#f4faff96 41%,transparent 53%)}
+  .graph{mask-image:linear-gradient(0deg,black,transparent 62%)}
+  #bio{left:var(--pad);top:auto;bottom:35%;transform:none;width:88%}
+  .tagline{font-size:1.95rem;text-shadow:0 0 4px #fff}
+  .tagline b{font-size:2.05rem;min-width:11rem;text-shadow:none}
+  h1{font-size:7.8rem;margin:0 0 1.6rem;text-shadow:0 0 1.3rem #fff}
+  .skillrow{margin-top:1.1rem;gap:1.45rem}
+  .skillrow>i{width:5.7rem;height:5.7rem;font-size:2.4rem;flex:none}
+  .skillrow h3{font-size:2.28rem}.skillrow label{font-size:1.5rem}
+  .skillrow p{font-size:1.77rem;margin-top:.2rem}
+  #deck{bottom:18.7%;gap:1.17rem;left:7%}
+  .tile{width:10.9rem;height:13rem}
+  .tile strong{font-size:1.7rem}
+  .tile.active:after{display:none}
+  .tile.active{transform:translateY(-.4rem)}
+  #launch{left:7%;bottom:max(4%,env(safe-area-inset-bottom));width:86%;display:flex;flex-direction:row;gap:.9rem;filter:drop-shadow(0 .6rem .75rem #183b6a35)}
+  #launch button{height:9rem}
+  #launch #mode{width:35%;display:grid;grid-template-columns:auto auto;gap:.2rem .56rem;align-content:center;font-size:1.85rem}
+  #mode b{margin:0;font-size:1.79rem;grid-column:2;grid-row:2}#mode i:last-child{grid-column:1;grid-row:2}
+  #start{width:65%;gap:1.5rem;font-size:3.35rem}
+  #pilot,#topright{top:max(2.5rem,env(safe-area-inset-top))}
+  #pilot{left:2.3rem}
+  #hpface{width:6.5rem;height:6.5rem}.vitals{width:20.5rem}
+  #time{top:max(10.5rem,calc(env(safe-area-inset-top) + 8rem));background:none;filter:drop-shadow(0 .2rem .6rem #000);padding:0}
+  #time b{font-size:3.65rem}
+  #topright{right:2rem}
+  #topright span,#topright button{min-width:5.8rem;height:5.8rem;font-size:2.2rem}
+  #topright span{padding:0 1.3rem}
+  #inventory{left:2.1rem;top:max(10rem,calc(env(safe-area-inset-top) + 8rem));transform:scale(.74);transform-origin:0 0;bottom:auto}
+  #inventory .slots{flex-wrap:wrap;width:24rem}
+  #boss{top:18rem;width:28rem}
+  #controls{right:4rem;bottom:max(8rem,calc(env(safe-area-inset-bottom) + 5rem));gap:2.6rem;transform:scale(1.03)}
+  #controls button span{font-size:1.85rem}
+  #controls kbd{display:none}
+  #hint{bottom:24rem;font-size:1.8rem}
+  #notice{top:25%;font-size:2.5rem;padding:.95rem 4rem}
+  #combo{top:19%;font-size:3rem;right:2.4rem}
+  #cut{width:94%;height:13%;top:20%}
+  #cut strong{padding-left:3rem;font-size:3.5rem}
+  #box{padding:3rem;max-height:90vh}
+  #box p,.record span,#box .entry p{font-size:1.93rem}
+  .panelTitle button{width:5rem;font-size:2.55rem}
+  .rule{gap:1.2rem}.rule b,.boost b{font-size:2.24rem}
+  .summary strong{font-size:2.8rem}
+  .act{min-height:6rem;font-size:2rem}
+  .record span{min-width:7rem}
+  .slot{font-size:1.96rem;width:4.6rem;height:4.6rem}.slot.passive{width:3.45rem;height:3.45rem}
+  .loadout{grid-template-columns:1fr;max-height:48vh;overflow:auto}
+  .entry b{font-size:2rem}
+  #box.levelup{width:88vw}
+  .cards{flex-direction:column;gap:2rem}
+  .levelup .panelTitle{margin-bottom:2rem}.levelup h2{font-size:4rem}
+  .card{width:100%;height:auto;flex:auto;padding:2rem 2rem 1.6rem 12.3rem;min-height:19rem}
+  .card>i{position:absolute;left:1.8rem;top:50%;margin:0;transform:translateY(-50%);width:8.3rem;height:8.3rem}
+  .card .cardtop{position:absolute;right:2rem;top:2rem;line-height:1.9}
+  .cardtop kbd{display:none}
+  .card h3{font-size:2.43rem}
+  .steps{font-size:1.88rem}
+  #box .card p{font-size:1.9rem;line-height:1.4}
+  .card small{font-size:1.68rem;padding-top:.65rem;border:none}
+  .levelup .actions{margin-top:2.2rem;gap:2rem}
+  .levelup .slots{flex-wrap:wrap;gap:.6rem;width:21.5rem}
+  .levelup .act{min-width:15rem;padding:1.2rem 1.7rem}
+  #toast{font-size:1.67rem;white-space:normal;width:max-content;max-width:96vw}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){
+  #bio{bottom:34%;left:7%}
+  #deck{left:7.5%;bottom:15.6%;gap:1.7rem}
+  .tile{width:13rem;height:15.6rem}
+  #launch{bottom:3.3%;max-width:70rem}
+  #splash img{object-position:66% 35%}
+  .wash{background:linear-gradient(65deg,#eff9ff 28%,#eff9ff88 47%,transparent 60%),linear-gradient(transparent 40%,#eff9ff 65%)}
+}
+@media(max-aspect-ratio: 2/5){
+  #deck{bottom:18.5%}#bio{bottom:34%}
+}
+@media(prefers-reduced-motion:reduce){
+  #motes,#start:before{display:none}
+  #splash img.active,#bio>div{animation:none}
+}

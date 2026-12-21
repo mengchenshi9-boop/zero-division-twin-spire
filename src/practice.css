@@ -1,0 +1,60 @@
+/* Crown demonstrations use the regular HUD and the actual battle engine. */
+#rsBody #viewCoach{margin-left:auto;border-color:#ffe58593;background:#3f3944;color:#ffdd7b}
+#coachDialog{width:78rem}
+#coachDialog .panelTitle{margin-bottom:1.72rem}
+#coachDialog p{font-size:1.69rem;margin:.82rem 0;line-height:1.52}
+#coachDialog .trainingTip{color:#b5d4ef;font-size:1.65rem}
+.trainingHero,.trainRows>div,.trainHead,.coachGear,.trainSigns,#coaching{display:flex;align-items:center;gap:1.18rem}
+.trainingHero{background:linear-gradient(106deg,#173755,#122846);padding:1.1rem 1.52rem;border:1px solid #a5ccff2e;border-radius:.62rem}
+.trainingHero b{color:#ffe288;font-size:2.16rem}
+.trainingHero .artIcon{width:7.4rem}
+#coachDialog .trainingHero p{margin:.5rem 0 0}
+.trainRows>div{background:#0e203c;padding:.69rem 1.21rem;border-bottom:1px solid #c4dfff22;font-size:1.68rem}
+.trainRows .artIcon{width:3.71rem}
+.trainRows b,.trainHead b{color:#8fefff;white-space:nowrap}
+.trainRows em,.trainHead span{margin-left:auto;font-style:normal;color:#f7d494;white-space:nowrap}
+.trainRows .pairIcon{font-size:1.5rem;gap:.42rem}
+.trainRows .pairIcon i{font-size:1.42rem}
+.trainRows .pairIcon>.ico{font-size:1.15rem}
+.trainHead{margin:1.55rem 0 .9rem;font-size:1.8rem}
+.trainGrid{display:grid;grid-template-columns:1fr 1fr;gap:.73rem}
+.coachGear{background:#152944;padding:.65rem 1.1rem;border-radius:.54rem;font-size:1.61rem}
+.coachGear>i,.coachGear>span{width:4.62rem}
+.coachGear span{display:block;color:#c4d4f0;font-size:1.5rem}
+.trainSigns{gap:.66rem;margin-top:1.12rem}
+.trainSigns>span{flex:1;text-align:center;background:#132541;border-radius:.45rem;padding:.76rem 0;font-size:1.58rem}
+#coachDialog .ready{color:#8af5c9}
+#coachDialog .actions{margin-top:1.63rem}
+#coaching{position:absolute;z-index:4;bottom:5rem;left:50%;transform:translateX(-50%);color:#f3ffff;background:linear-gradient(105deg,#102340ea,#0f1a33e8);padding:.79rem 1rem .79rem 1.59rem;border:1px solid #9ee9ff94;border-radius:.62rem;font-size:1.71rem;white-space:nowrap}
+#coaching b{color:#91ebff;margin-right:1.1rem}
+#coaching button{border-radius:.43rem;padding:.98rem 1.39rem;min-height:4rem;background:#245374;color:#dcf9ff}
+#coaching #takeOver{background:#ffe065;color:#182139}
+#coaching button:hover{filter:brightness(1.15)}
+#coaching.manual{opacity:.8}
+body:has(#overlay:not([hidden])) #coaching{display:none}
+@media(max-aspect-ratio:1/1){
+  .page3 .rsFoot{display:grid;grid-template-columns:1fr 1fr}
+  .page3 .rsFoot>span{grid-column:1/-1}
+  .page3 .rsFoot button{width:100%;justify-content:center}
+  #coachDialog .trainingTip,#coachDialog p,.trainRows>div,.trainHead,.coachGear,.trainSigns>span{font-size:1.82rem}
+  #coachDialog .actions button{font-size:1.98rem;flex:1;min-width:0;padding:.9rem .46rem}
+  .trainRows>div{gap:.81rem;padding:.8rem}
+  .trainRows em,.trainRows span,.coachGear span,.trainSigns>span{font-size:1.67rem}
+  .coachGear{gap:.78rem;padding:.68rem}
+  .trainSigns>span{padding:.8rem .74rem}
+  .trainHead{font-size:1.79rem}
+  #coaching{bottom:23rem;font-size:1.81rem;padding:.58rem .7rem .58rem 1.27rem;max-width:97vw}
+  #coaching button{min-height:5.38rem;min-width:5.26rem;padding:.83rem 1.04rem}
+  #coaching:not(.manual) b{display:block}
+  #coaching:not(.manual) span{font-size:1.64rem}
+  #artHud{bottom:3.45rem;max-width:47vw}
+  #syncMeter{position:absolute;left:0;bottom:calc(100% + .77rem);min-width:15.5rem}
+  #artHud>div{min-width:10.1rem}
+  .lessonEnd .actions{flex-wrap:wrap}
+  #box.lessonEnd #retryLesson{flex-basis:100%}
+}
+@media(min-aspect-ratio:1001/1000) and (max-height:550px){
+  #coaching{font-size:1.89rem;bottom:4.6rem}
+  #coaching button{min-height:6rem}
+  .trainRows>div,#coachDialog .trainingTip,#coachDialog p,.trainHead,.coachGear,.trainSigns>span{font-size:1.94rem}
+}

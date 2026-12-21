@@ -1,0 +1,33 @@
+# Only the files needed for the game, validation and web build belong in Git.
+/*
+!/.gitattributes
+!/.gitignore
+!/.vercelignore
+!/README.md
+!/vercel.json
+!/build.cjs
+!/build-web.cjs
+!/src/
+!/vendor/
+!/assets/
+/assets/*
+!/assets/*.webp
+!/tests/
+/tests/*
+!/tests/*.cjs
+!/web-tests/
+/web-tests/*
+!/web-tests/*.cjs
+
+# Local state, credentials and test products must never be deployed.
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.zip
+*.mp4
+*.jsonl
+.DS_Store
+node_modules/
+.vercel/
