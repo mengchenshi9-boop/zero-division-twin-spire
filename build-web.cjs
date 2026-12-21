@@ -39,13 +39,14 @@ const cssTag = page.match(/<style>([\s\S]*?)<\/style>/);
 const jsTag = page.match(/<script>([\s\S]*?)<\/script>/);
 assert(cssTag && jsTag, 'Expected the game stylesheet and script');
 const css = asset('game.css', cssTag[1]);
-const code = jsTag[1].replace(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g, (_, base64)=>{
+const external = jsTag[1].replace(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g, (_, base64)=>{
   const p = pictures.get(sha(Buffer.from(base64, 'base64')));
   assert(p, 'Embedded image not found in game assets');
   return refs[p.name] = asset(p.name, p.body);
 });
 assert.equal(Object.keys(refs).length,21);
-assert(!code.includes('data:image/webp'));
+assert(!external.includes('data:image/webp'));
+const code = require('./web/images.cjs')(external,refs,sha);
 new Script(code, {filename:'game.js'});
 const bundle = asset('game.js',code);
 const icon = asset('icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#14223c"/><g transform="translate(6 9)" fill="#fafcff"><path d="M4 32 18 8h61L27 61h28l-7 12H1l53-54H23l-7 13Z"/><path fill="#39b7ff" d="m31 53 20-33h-9l-25 33zM84 13 71 40l-8-2-3-8zM49 79l10-30-22 2 24-10 4-14 4 13 17 2-18 5z"/></g></svg>');

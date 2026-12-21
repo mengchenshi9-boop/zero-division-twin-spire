@@ -15,6 +15,10 @@
 !/tests/
 /tests/*
 !/tests/*.cjs
+!/web/
+/web/*
+!/web/*.cjs
+!/web/previews.json
 !/web-tests/
 /web-tests/*
 !/web-tests/*.cjs
