@@ -62,11 +62,18 @@ const login='savegame1',password=randomBytes(16).toString('hex');
     const before=(await read()).rev;
     await m.pick(6);await m.waitForSelector('#cloudBtn[data-state=error]');await m.syncNow();
     A.equal((await read()).rev,before+1);A.equal((await read()).save.hero,6);
+    // Drop the acknowledgement again but let the player change state before
+    // retry. This is the same device's committed version, not a second player.
+    count=0;
+    await m.pick(4);await m.waitForSelector('#cloudBtn[data-state=error]');
+    A.equal((await read()).save.hero,4);
+    await m.pick(3);await m.syncNow();await m.sav();
+    A.equal((await read()).save.hero,3);A.equal((await read()).rev,before+3);
     await m.unroute('**/api/cloud?op=save');
     await m.hit('#cloudBtn');await m.hit('#cloudLogout');
     await m.waitForSelector('#cloudBtn[data-state=guest]');
     A.equal(await m.hero(),1);
-    await a.syncNow();A.equal(await a.hero(),6);
+    await a.syncNow();A.equal(await a.hero(),3);
     A.deepEqual(errors,[]);
     console.log('PASS real offline conflicts in both directions, backup restore, reload with pending changes, retry after lost ACK, guest isolation.');
   }catch(e){

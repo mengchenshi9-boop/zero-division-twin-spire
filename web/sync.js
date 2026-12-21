@@ -12,7 +12,7 @@ const netErrors={
   large:'存档过大，请先导出备份。',input:'请检查输入内容。',missing:'这条战绩已更新或转为私密，请刷新。'
 };
 async function callCloud(op,body={}){
-  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),23000);
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),op==='save'?36000:27000);
   const error=(code,current)=>Object.assign(new Error(netErrors[code]||netErrors.offline),{code,current});
   try{
     const text=JSON.stringify(body);
@@ -39,7 +39,7 @@ const sessionHint='zd.cloud.hint',outbox='zd.cloud.pending.';
 const sync=(()=>{
   let user=null,guest=null,changes=null,request=null,pulling=null,conflict=null,stale=false,blocked=false;
   let timer,tries=0,phase='',message='',lastCheck=0,trail=null,runs=[],rankHint='',protect=false,started=false;
-  let lastData='',queueId=null,previousWrite=null;
+  let lastData='',queueId=null,attempts=[];
   const outKey=()=>outbox+user.owner+'.'+queueId;
   function queues(owner){
     const list=[];
@@ -77,7 +77,7 @@ const sync=(()=>{
   }
   function cache(){
     if(!changes||!user)return;
-    const ok=storeLocal(outKey(),{owner:user.owner,id:queueId,at:Date.now(),rev:user.rev,action:changes,previousWrite,
+    const ok=storeLocal(outKey(),{owner:user.owner,id:queueId,at:Date.now(),rev:user.rev,action:changes,attempts,
       data:db,trail,runs,protect});
     if(!ok&&savable)toast('设备空间不足，请保持页面开启直到同步完成');
     savable=ok;
@@ -105,6 +105,21 @@ const sync=(()=>{
     paint();
     if(!blocked&&!conflict&&changes&&tries<6)schedule(Math.min(90000,3000*2**tries++));
   }
+  // Multiple saves can leave the device before the first response reaches
+  // it. Keep identifiers for this revision only. A later 409 for an earlier
+  // accepted write is an acknowledgement, never a reason to replace game data.
+  function currentAttempt(r,rev,items){
+    return r?.rev===rev+1&&r.action&&items.find(x=>x.action===r.action);
+  }
+  function acknowledge(done,marker){
+    Object.assign(user,{rev:done.rev,saved:done.saved,backupAt:done.backupAt});
+    if(done.rankState==='verified')rankHint=done.best?'已核验 · 刷新搭档纪录':'已核验 · 取最佳成绩上榜';
+    else if(done.rankState==='unverified')rankHint='本层未通过复算，存档已保留。下次从第一层重新冲榜。';
+    else if(done.rankState==='private')rankHint='未公开 · 成绩只留在个人存档';
+    if(marker.count&&runs[0]?.id===marker.id&&runs[0]?.level===marker.level)runs.splice(0,marker.count);
+    if(marker.backup&&changes===marker.action)protect=false;
+    attempts=[];tries=0;phase=message='';
+  }
   async function push(){
     cancel();if(request)return request;
     if(!user||!changes||blocked||conflict)return !changes;
@@ -114,24 +129,21 @@ const sync=(()=>{
     const body={owner:user.owner,rev:user.rev,action,data:snapshot,trail:sentTrail,runs:runs.slice(),backup:protect};
     // An unusually long offline backlog must not prevent progress from syncing.
     if(count>31||JSON.stringify(body.runs).length>720000){body.runs=[];body.unranked=true}
-    const marker={action,count};
-    previousWrite=marker;cache();
+    let marker={action,count,id:runs[0]?.id,level:runs[0]?.level,backup:sentBackup};
+    if(attempts.at(-1)?.action!==action)attempts=[...attempts.slice(-63),marker];
+    cache();
     message='';phase='正在写入云存档…';paint();
     request=(async()=>{
       let done;
       try{done=await callCloud('save',body)}
       catch(e){
-        if(e.current?.action===action)done=e.current;
+        const accepted=currentAttempt(e.current,body.rev,attempts);
+        if(accepted){done=e.current;marker=accepted}
         else{failed(e);return false}
       }
       if(user?.owner!==body.owner)return false;
-      Object.assign(user,{rev:done.rev,saved:done.saved,backupAt:done.backupAt});
-      if(done.rankState==='verified')rankHint=done.best?'已核验 · 刷新搭档纪录':'已核验 · 取最佳成绩上榜';
-      else if(done.rankState==='unverified')rankHint='本层未通过复算，存档已保留。下次从第一层重新冲榜。';
-      else if(done.rankState==='private')rankHint='未公开 · 成绩只留在个人存档';
-      previousWrite=null;if(sentBackup)protect=false;tries=0;phase=message='';
-      if((count&&runs[0]===body.runs[0])||body.unranked)runs.splice(0,count);
-      if(changes===action){changes=null;storeLocal(outKey(),null);queueId=null}
+      acknowledge(done,marker);
+      if(changes===marker.action){changes=null;storeLocal(outKey(),null);queueId=null}
       else{cache();schedule(350)}
       paint();return true;
     })().finally(()=>{request=null});
@@ -147,7 +159,7 @@ const sync=(()=>{
   function apply(r){
     const {data,trail:t,code,...profile}=r;
     user=profile;trail=t||null;conflict=null;stale=blocked=false;
-    message=phase='';protect=false;previousWrite=null;lastCheck=Date.now();tries=0;
+    message=phase='';protect=false;attempts=[];lastCheck=Date.now();tries=0;
     install(data);
   }
   function restoreQueue(q,r){
@@ -156,9 +168,10 @@ const sync=(()=>{
     try{
       const saved=C.normalize(q.data);
       changes=q.action;queueId=q.id;trail=q.trail||null;runs=q.runs||[];protect=!!q.protect;
-      if(r.action&&q.previousWrite?.action===r.action){
-        runs.splice(0,q.previousWrite.count);
-      }else if(q.rev!==r.rev)conflict=r;
+      attempts=Array.isArray(q.attempts)?q.attempts.slice(-64):q.previousWrite?[{...q.previousWrite,id:runs[0]?.id,level:runs[0]?.level}]:[];
+      const accepted=currentAttempt(r,q.rev,attempts);
+      if(accepted)acknowledge(r,accepted);
+      else if(q.rev!==r.rev)conflict=r;
       install(saved);cache();schedule(240);paint();
     }catch{message='未同步副本无法读取，请先导出检查。';paint()}
   }
@@ -222,7 +235,7 @@ const sync=(()=>{
     const remote=conflict;
     if(useLocal){
       user.rev=remote.rev;user.saved=remote.saved;user.sharing=remote.sharing;user.nick=remote.nick;
-      conflict=null;protect=true;changes=onlineId();previousWrite=null;cache();
+      conflict=null;protect=true;changes=onlineId();attempts=[];cache();
       return flush();
     }
     const next=C.normalize(remote.data);

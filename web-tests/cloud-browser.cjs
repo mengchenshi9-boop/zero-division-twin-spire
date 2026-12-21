@@ -27,13 +27,14 @@ async function browser(w,h,mobile,tag){
     try{
       const j=await r.json();
       if(op==='register'&&r.ok()){registered=true;owner=j.owner}
-      console.log(tag,op,r.status(),j.rev||'',j.error||j.rankState||'',j.best?'PB':'');
+      console.log(tag,op,r.status(),j.rev||'',j.error||j.rankState||'',j.best?'PB':'',j.current?.rev||'',Math.round(r.request().timing().responseStart)+'ms');
     }catch{}
   });
+  p.on('requestfailed',r=>{if(r.url().includes('/api/cloud?'))console.log(tag,'retry',new URL(r.url()).searchParams.get('op'),r.failure()?.errorText)});
   p.hit=async s=>{if(mobile)await p.tap(s);else await p.click(s)};
   p.wait=async s=>p.waitForSelector(s,{state:'visible'});
   p.read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
-  p.saved=()=>p.waitForSelector('#cloudBtn[data-state=ok]',{state:'attached'});
+  p.saved=()=>p.waitForSelector('#cloudBtn[data-state=ok]',{state:'attached',timeout:live?120000:25000});
   p.closePanel=async()=>{await p.hit('#netClose');await p.waitForSelector('#cloudPanel',{state:'hidden'})};
   p.enter=async(reg=false)=>{
     await p.hit('#cloudBtn');
