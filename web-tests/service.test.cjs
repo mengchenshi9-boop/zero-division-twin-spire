@@ -37,7 +37,11 @@ test('server keeps two devices, guests and public records separate',async t=>{
   await other('save',{owner},409);await other('logout',{owner},409);
   await visitor('save',{owner},401);
   const make=(rev,coins)=>({owner,rev,action:randomUUID(),data:{...data,coins}});
-  const b=make(1,333),r=await phone('save',b);
+  const pack=body=>({owner,packed:require('node:zlib').gzipSync(JSON.stringify(body)).toString('base64')});
+  await phone('save',pack({owner:record2.owner}),400);
+  await phone('save',{owner,packed:'arbitrary'},400);
+  await phone('save',pack({owner,filler:'0'.repeat(1120001)}),413);
+  const b=make(1,333),r=await phone('save',pack(b));
   A.equal(r.rev,2);A.equal((await phone('save',b)).rev,2);
   const conflict=await home('save',make(1,666),409);
   A.equal(conflict.current.data.coins,333);

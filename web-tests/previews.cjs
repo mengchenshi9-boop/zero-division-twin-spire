@@ -42,9 +42,18 @@ async function test(b,w,h,remote) {
       await click('#towerBtn');await page.waitForSelector('#towerGo');
       assert((await page.innerText('.towerCrew')).includes('千纸葬星'));
       await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--spire0').includes('blob:'));
-      await pic('fallback-tower');await click('#close');
+      await pic('fallback-tower');
+      await page.fill('#towerCode','468');await click('#towerGo');
+      await click('[data-spire-pick="0"]');
+      await page.waitForSelector('.tuneBar .artIcon',{state:'attached'});
+      assert(await page.evaluate(()=>getComputedStyle(document.querySelector('.tuneBar .artIcon')).backgroundImage.includes('blob:')));
+      await click('#campHome');await click('#teamBtn');
+      await page.waitForSelector('#toGear .armIcon',{state:'attached'});
+      assert(await page.evaluate(()=>getComputedStyle(document.querySelector('#toGear .armIcon')).backgroundImage.includes('blob:')));
+      await click('#close');
+      await page.evaluate(()=>localStorage.removeItem('zero-division.sky.v7'));
       block=false;images.length=0;await page.reload({waitUntil:'domcontentloaded'});
-      checks.push('8 preview portraits and tower with all external WebPs blocked');
+      checks.push('8 preview portraits, tower and duo gear with all external WebPs blocked');
     }else {
       await page.goto(remote,{waitUntil:'domcontentloaded',timeout:90000});
     }

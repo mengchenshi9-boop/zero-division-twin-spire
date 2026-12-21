@@ -53,11 +53,13 @@ cloudPanel.addEventListener('close',()=>{
 async function panelTask(fn){
   if(panelBusy)return;
   panelBusy=true;panelMessage();
+  const nav=cloudPanel.querySelectorAll('#netBack,#netClose');
+  for(const b of nav)b.disabled=true;
   const submit=cloudPanel.querySelector('[type="submit"]');
   if(submit){submit.disabled=true;submit.setAttribute('aria-busy','true')}
   cloudPanel.setAttribute('aria-busy','true');
   try{await fn()}catch(e){panelMessage(e.message||netErrors.offline)}
-  finally{panelBusy=false;cloudPanel.removeAttribute('aria-busy');if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}}
+  finally{panelBusy=false;cloudPanel.removeAttribute('aria-busy');for(const b of nav)b.disabled=false;if(submit){submit.disabled=false;submit.removeAttribute('aria-busy')}}
 }
 function onForm(fn){
   const form=el('cloudForm');

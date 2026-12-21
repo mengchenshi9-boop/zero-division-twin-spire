@@ -24,6 +24,11 @@ async function browser(w,h,mobile,tag){
   p.on('response',async r=>{
     if(!r.url().includes('/api/cloud'))return;
     const op=new URL(r.url()).searchParams.get('op');
+    if(op==='save'){
+      const request=r.request().postDataJSON();
+      const raw=Buffer.byteLength(JSON.stringify(request));
+      console.log(tag,'upload',raw,'bytes',request.packed?'compact':'plain');
+    }
     try{
       const j=await r.json();
       if(op==='register'&&r.ok()){registered=true;owner=j.owner}
@@ -35,7 +40,7 @@ async function browser(w,h,mobile,tag){
   p.wait=async s=>p.waitForSelector(s,{state:'visible'});
   p.read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   p.saved=()=>p.waitForSelector('#cloudBtn[data-state=ok]',{state:'attached',timeout:live?120000:25000});
-  p.closePanel=async()=>{await p.hit('#netClose');await p.waitForSelector('#cloudPanel',{state:'hidden'})};
+  p.closePanel=async()=>{await p.hit('#cloudPanel:not([aria-busy]) #netClose');await p.waitForSelector('#cloudPanel',{state:'hidden'})};
   p.enter=async(reg=false)=>{
     await p.hit('#cloudBtn');
     if(reg){await p.hit('#tab-register');await p.fill('#cloud-nick',nick);A(!await p.isChecked('#cloud-share'));await p.check('#cloud-share')}
@@ -74,7 +79,7 @@ async function ensureDelete(p){
   let ctx;
   try{
     const opts={Origin:new URL(site).origin,'X-Twin-Spire':'8'};
-    const op=async(n,body)=>{const r=await ctx.post(new URL('/api/cloud?op='+n,site).href,{headers:opts,data:body});if(!r.ok())throw Error('cleanup '+r.status()+' '+n);return r.json()};
+    const op=async(n,body)=>{const r=await ctx.post(new URL('/api/cloud?op='+n,site).href,{headers:opts,data:body,timeout:60000});if(!r.ok())throw Error('cleanup '+r.status()+' '+n);return r.json()};
     ctx=p.context().request;
     let u=await op('sync',{});
     if(!u.owner)u=await op('login',{login,password});
@@ -123,6 +128,7 @@ async function ensureDelete(p){
     A.equal(await p.locator('#towerBtn b').textContent(),'续爬 3F');
     await p.reload();await p.saved();A.equal(await p.locator('#towerBtn b').textContent(),'续爬 3F');
     await a.hit('#cloudBtn');await a.hit('#forceSync');
+    await a.wait('#cloudError[data-ok=true]');
     await a.waitForFunction(()=>document.querySelector('#towerBtn b').textContent==='续爬 3F');
     await a.closePanel();
     await p.hit('#cloudBtn');await p.hit('#cloudLogout');await p.wait('#cloudBtn[data-state=guest]');

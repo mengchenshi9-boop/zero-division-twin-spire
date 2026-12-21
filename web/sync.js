@@ -11,13 +11,27 @@ const netErrors={
   confirm:'账号或版本不符，请刷新后核对。',conflict:'另一台设备已保存新进度，先选择要保留的版本。',
   large:'存档过大，请先导出备份。',input:'请检查输入内容。',missing:'这条战绩已更新或转为私密，请刷新。'
 };
+// Send only save operations in a compact envelope. Credentials and recovery
+// codes never go through this path. Older browsers can send ordinary JSON.
+async function packSave(text,owner){
+  if(text.length<3900||typeof CompressionStream!=='function'||document.hidden)return text;
+  try{
+    const stream=new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+    const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+    if(bytes.length*1.4>=text.length)return text;
+    let data='';
+    for(let i=0;i<bytes.length;i+=16384)data+=String.fromCharCode(...bytes.subarray(i,i+16384));
+    return JSON.stringify({owner,packed:btoa(data)});
+  }catch{return text}
+}
 async function callCloud(op,body={}){
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),op==='save'?36000:27000);
   const error=(code,current)=>Object.assign(new Error(netErrors[code]||netErrors.offline),{code,current});
   try{
-    const text=JSON.stringify(body);
+    const raw=JSON.stringify(body);
+    const text=op==='save'?await packSave(raw,body.owner):raw;
     const r=await fetch('/api/cloud?op='+op,{method:'POST',credentials:'same-origin',mode:'same-origin',cache:'no-store',
-      headers:{'Content-Type':'application/json','X-Twin-Spire':'8'},body:text,signal:ctrl.signal,keepalive:op==='save'&&text.length<53000});
+      headers:{'Content-Type':'application/json','X-Twin-Spire':'8'},body:text,signal:ctrl.signal,keepalive:op==='save'&&text.length<53000&&new Blob([text]).size<60000});
     const data=await r.json();
     if(!r.ok||data.error)throw error(data.error,data.current);
     return data;

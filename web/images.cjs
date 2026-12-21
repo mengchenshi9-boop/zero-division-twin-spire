@@ -36,7 +36,10 @@ function progressiveArt(previews) {
   function atlas(kind,i,src){
     load(src,()=>document.documentElement.style.setProperty('--'+kind+i,'url("'+src+'")'));
   }
-  return {small,pilot,atlas};
+  function gear(){
+    load(REGALIA,()=>document.documentElement.style.setProperty('--regalia','url("'+REGALIA+'")'));
+  }
+  return {small,pilot,atlas,gear};
 }
 module.exports=function adapt(code,refs,sha){
   const previews=JSON.parse(fs.readFileSync('web/previews.json','utf8'));
@@ -64,6 +67,11 @@ module.exports=function adapt(code,refs,sha){
     const start=a+'.forEach((src,'+id+')=>css(\''+prefix+'\'+'+id+',';
     replace(start+'\'url("\'+src+',start+'\'url("\'+webArt.small(src)+');
   }
+  replace("css('regalia','url(\"'+REGALIA+", "css('regalia','url(\"'+webArt.small(REGALIA)+");
+  replace("const duoGear=id=>'<i", "const duoGear=id=>(webArt.gear(),'<i");
+  replace("Armory.sets[id%8].color+'\"></i>';", "Armory.sets[id%8].color+'\"></i>');");
+  replace("css('path'+i,'url(\"'+src+", "css('path'+i,'url(\"'+webArt.small(src)+");
+  replace("const h=R.paths[id].hero;","const h=R.paths[id].hero;webArt.atlas('path',h>>2,SKILLS[h>>2]);");
   replace("function worldMap(keep=false){","function worldMap(keep=false){\n  MAPS.forEach((url,i)=>webArt.atlas('map',i,url));");
   replace("setProperty('--spire'+i,'url(\"'+s+","setProperty('--spire'+i,'url(\"'+webArt.small(s)+");
   replace('function towerLobby(){',"function towerLobby(){\n  webArt.atlas('spire',0,SPIREART[0]);");

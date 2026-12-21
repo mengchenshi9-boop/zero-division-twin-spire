@@ -401,3 +401,8 @@
 #cloudPanel.typingSmall{inset:var(--readingTop) 0 auto;margin:0 auto;max-height:var(--readingHeight);overscroll-behavior:contain}
 #cloudPanel.typingSmall .netHead{position:relative}
 #cloudPanel.typingSmall input{scroll-margin:8px}
+
+#cloudPanel[aria-busy=true] .netRound:disabled{cursor:wait;opacity:.55}
+#cloudPanel[aria-busy=true] .netHead:after{content:"";height:3px;position:absolute;bottom:0;left:0;width:100%;
+ background:linear-gradient(90deg,transparent,#79eaff,transparent) 0 0/46% 100% no-repeat;animation:cloudProgress 1.3s linear infinite}
+@keyframes cloudProgress{from{background-position:-100% 0}to{background-position:200% 0}}

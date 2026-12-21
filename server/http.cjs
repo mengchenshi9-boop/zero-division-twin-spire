@@ -1,4 +1,5 @@
 'use strict';
+const {gunzipSync}=require('node:zlib');
 const {Problem,digest,requireThat,bytes,limit}=require('./base.cjs');
 const {auth,lookup,checkPlayer,publicView,update,profile,security}=require('./accounts.cjs');
 const {board,detail}=require('./ranking.cjs');
@@ -8,8 +9,19 @@ const json=(res,status,body)=>{
   res.statusCode=status;
   res.end(JSON.stringify(body));
 };
+const maxBody=1120000;
+function unpack(body,owner){
+  if(!Object.hasOwn(body,'packed'))return body;
+  try{
+    requireThat(typeof body.packed==='string'&&body.packed.length%4===0);
+    const payload=gunzipSync(Buffer.from(body.packed,'base64'),{maxOutputLength:maxBody});
+    const b=JSON.parse(payload.toString('utf8'));
+    requireThat(b&&b.owner===owner&&!Object.hasOwn(b,'packed'));
+    return b;
+  }catch(e){throw new Problem(e.code==='ERR_BUFFER_TOO_LARGE'?413:400,e.code==='ERR_BUFFER_TOO_LARGE'?'large':'input')}
+}
 async function decode(req){
-  const limit=1120000;
+  const limit=maxBody;
   requireThat(!(Number(req.headers['content-length'])>limit),'large',413);
   try{
     let body=req.body;
@@ -81,7 +93,7 @@ function handler(sql,{local=false,onError}={}){
           checkPlayer(player,b);
           if(op==='save'){
             await limit(sql,'save:'+player.id,100,60);
-            data=await update(sql,player,b,sid);
+            data=await update(sql,player,unpack(b,player.id),sid);
           }else if(op==='backup'){
             const [copy]=await sql('SELECT backup AS data,backup_at AS saved FROM zd_players WHERE id=$1 AND backup IS NOT NULL',[player.id]);
             requireThat(copy,'missing',404);data=copy;
