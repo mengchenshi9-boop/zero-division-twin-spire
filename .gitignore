@@ -7,6 +7,14 @@
 !/vercel.json
 !/build.cjs
 !/build-web.cjs
+!/package.json
+!/package-lock.json
+!/api/
+/api/*
+!/api/cloud.js
+!/server/
+/server/*
+!/server/*.cjs
 !/src/
 !/vendor/
 !/assets/
@@ -18,6 +26,8 @@
 !/web/
 /web/*
 !/web/*.cjs
+!/web/*.js
+!/web/*.css
 !/web/previews.json
 !/web-tests/
 /web-tests/*

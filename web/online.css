@@ -1,0 +1,403 @@
+/* Online edition */
+/* Online edition · navigation */
+.netIcon{flex:none;width:1.32em;height:1.32em}
+#cloudBtn,#leagueBtn,#landscapeBtn{position:relative;gap:.73rem;padding:0 1.33rem;font-size:1.71rem;white-space:nowrap}
+#cloudBtn{background:#153151;color:#fff;border:1px solid #72c5ffb5}
+#cloudBtn .netIcon{color:#7ceaff}
+#cloudBtn i{width:.73rem;height:.73rem;border-radius:50%;position:absolute;top:.51rem;right:.47rem}
+#cloudBtn[data-state=ok] i{background:#5bffba;box-shadow:0 0 .6rem #6bffcc}
+#cloudBtn[data-state=busy] i{background:#ffe583;animation:beacon .85s infinite alternate}
+#cloudBtn[data-state=error] i{background:#ff8a67}
+#leagueBtn{background:linear-gradient(120deg,#2350a4,#0585cb);color:white;border:1px solid #b1ecff}
+#leagueBtn .netIcon{color:#ffe686}
+#landscapeBtn,#pauseWide{display:none}
+.phone #landscapeBtn,.phone #pauseWide{display:flex;align-items:center;justify-content:center}
+.phone nav .full{display:none}
+.phone #pauseWide{gap:.4em}
+#menu header{z-index:1}
+#overlay{z-index:10}
+#menu nav button{flex-shrink:0;white-space:nowrap}
+@media(pointer:coarse) and (min-aspect-ratio:1001/1000) and (max-aspect-ratio:1.62/1){
+ #menu #cloudBtn b,#menu #leagueBtn b{display:none}
+ #menu #cloudBtn,#menu #leagueBtn{padding:0}
+}
+@keyframes beacon{to{opacity:.36}}
+@media(min-aspect-ratio:1001/1000){
+ nav{gap:.93rem}
+ #lab{margin-right:.24rem}
+}
+@media(max-aspect-ratio:3/2) and (min-aspect-ratio:1001/1000){
+ nav{gap:.78rem}
+ #lab span,#lab i:last-child{display:none}
+ #lab{gap:.55rem;padding:0 .85rem}
+ #cloudBtn,#leagueBtn,#towerBtn,#relayBtn,#landscapeBtn{padding-inline:1rem}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ header{left:max(3.6%,env(safe-area-inset-left));right:max(3.6%,env(safe-area-inset-right));top:max(3.6%,env(safe-area-inset-top))}
+ nav{gap:1.07rem}
+ nav button,#topright button{height:7.25rem;min-width:7.25rem;font-size:2.27rem}
+ #cloudBtn,#leagueBtn,#landscapeBtn,#towerBtn,#relayBtn{font-size:2.26rem;padding:0 1.63rem;gap:.91rem}
+ #towerBtn b,#relayBtn b{font-size:2.24rem}
+ #lab span,#lab i:last-child{display:none}
+ #lab{padding:0 1.4rem}
+ .phone #pauseWide{display:flex}
+ #topright{right:max(3rem,env(safe-area-inset-right))}
+ #controls{right:max(6rem,env(safe-area-inset-right));bottom:max(6.6rem,env(safe-area-inset-bottom))}
+ #pilot{left:max(3rem,env(safe-area-inset-left))}
+ #outfit{left:max(5.4vw,env(safe-area-inset-left))}
+ #menu{--pad:max(5.4vw,env(safe-area-inset-left))}
+}
+@media(max-aspect-ratio:193/100) and (orientation:landscape) and (pointer:coarse){
+ #landscapeBtn b{display:none}
+ #lab{padding:0 .91rem}
+ #cloudBtn,#leagueBtn,#landscapeBtn,#towerBtn,#relayBtn{padding-inline:1rem}
+ #landscapeBtn{padding:0}
+ #relayBtn,#towerBtn,#leagueBtn,#cloudBtn{gap:.53rem}
+ #relayBtn b,#towerBtn b,#leagueBtn b,#cloudBtn b{font-size:2.11rem}
+ #lab b{font-size:2.45rem}
+}
+@media(max-aspect-ratio:1/1){
+ header{left:4.2%;right:4.2%}
+ .logo strong{font-size:2.46rem}.logo svg{height:4.38rem}
+ nav{gap:.69rem}
+ nav button{min-width:4.83rem}
+ #cloudBtn,#leagueBtn,#landscapeBtn{gap:.55rem;font-size:1.87rem;min-height:5.08rem;padding:0 .85rem}
+ #relayBtn,#towerBtn,#leagueBtn,#landscapeBtn{position:absolute;top:6.17rem;right:calc(91.6vw - var(--slot)*.25*(91.6vw + .60rem) + .60rem);width:calc((91.6vw - 1.8rem)/4);min-width:0;font-size:1.75rem;gap:.47rem;padding-inline:.31rem;white-space:nowrap}
+ #relayBtn{--slot:1}#towerBtn{--slot:2}#leagueBtn{--slot:3}#landscapeBtn{--slot:4}
+ #relayBtn b,#towerBtn b{font-size:1.76rem}
+ #towerBtn .towerGlyph{height:2.5rem}
+ #lab{padding:0 .74rem}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){
+ #relayBtn,#towerBtn,#leagueBtn,#landscapeBtn{width:14rem;right:calc(91.6vw - var(--slot)*14.8rem)}
+}
+.openLeague{position:absolute;z-index:3;right:8.8rem;top:2.15rem;height:4.8rem;display:flex;align-items:center;gap:.5rem;border:1px solid #ffe0938a;border-radius:3rem;padding:0 1.5rem;background:#131e3edb;color:#ffe89e;font-size:1.74rem}
+.leagueLabel{font-size:1.48rem;color:#93cef8;text-align:right;margin:.7rem .3rem 0}
+#campSync{margin-left:.72em;color:#82e3ff}
+.resultRank{margin-top:1.3rem;background:#0e1d38b8;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:.7em;border-radius:.7rem;color:#ffe39d;font-size:1.75rem}
+.resultRank .netBtn{white-space:nowrap}
+#signInWait{position:fixed;inset:0;background:#08162aaf;backdrop-filter:blur(5px);z-index:44;display:grid;place-items:center}
+#signInWait>div{display:flex;align-items:center;gap:.72em;padding:.8em 1.24em;border-radius:12px;color:white;background:#153152;font-size:clamp(14px,1.94rem,21px)}
+/* Account and ranking dialogs use physical minimum sizes on compact displays. */
+#cloudPanel{--base:clamp(14px,1.65rem,19px);--aqua:#7ae5ff;--gold:#ffe586;--muted:#b1c9e4;--edge:#88c6ff38;--well:#07182d85;
+ width:min(36em,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;padding:0;font:500 var(--base)/1.52 Arial,"Microsoft YaHei","PingFang SC",sans-serif;
+ color:#f6faff;border:1px solid #8fd1ff60;border-top:3px solid #78e1ff;background:radial-gradient(ellipse at 85% -20%,#2257878a,transparent 56%),linear-gradient(145deg,#183454,#0d1c35 80%);
+ border-radius:1em;box-shadow:0 16px 66px #0007;overscroll-behavior:contain;scrollbar-color:#699ac2 #0e1d38;overflow-x:hidden}
+#cloudPanel::backdrop{background:rgba(5,15,34,.72);backdrop-filter:blur(7px)}
+#cloudPanel *{touch-action:pan-y}
+#cloudPanel button{touch-action:manipulation}
+#cloudPanel[data-view=auth],#cloudPanel[data-view=recover]{width:min(48em,94vw)}
+#cloudPanel[data-view=board],#cloudPanel[data-view=record]{width:min(51.5em,94vw);border-top-color:#ffe198;background:radial-gradient(ellipse at 85% -20%,#484081a1,transparent 56%),linear-gradient(145deg,#1a2d4d,#101835 80%)}
+.netHead{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:.78em;padding:1em 1.45em;background:linear-gradient(115deg,#193758f7,#142845fa);backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}
+.netHead>div{flex:1;min-width:0}
+.netHead small,.netPoster small{display:block;font:800 .7em/1.35 var(--digit);color:var(--aqua);letter-spacing:.13em}
+.netHead h2{font-weight:900;font-size:1.5em;margin:.12em 0 0;line-height:1.16;overflow-wrap:anywhere}
+.netRound{width:2.45em;height:2.45em;display:grid;place-items:center;flex:none;border:1px solid var(--edge);border-radius:50%;color:#d4e8ff;background:#0d1e3d70}
+.netPage{padding:1.1em 1.45em 1.35em}
+#cloudPanel[aria-busy=true] .netPage{opacity:.72;pointer-events:none}
+.netBtn{font:700 1em/1.3 Arial,"Microsoft YaHei","PingFang SC",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:.48em;background:#1c4165;border:1px solid #79c8ff75;border-radius:.45em;min-height:2.72em;padding:.58em 1em;color:#ecf8ff;white-space:nowrap}
+.netBtn .ico,.netBtn .netIcon{width:1.19em;height:1.19em}
+.netBtn.gold{background:linear-gradient(112deg,#ffec8b,#ffca55);border-color:#ffebae;color:#211d36;box-shadow:0 .28em 1em #0002}
+.netBtn.text{border-color:transparent;background:transparent;color:#9edbff;padding-inline:.35em}
+#cloudPanel .danger{color:#ffa899}
+.netBtn[aria-busy=true]:after,.netLoading:before{content:"";width:.94em;height:.94em;display:inline-block;border:2px solid;border-right-color:transparent;border-radius:50%;animation:netSpin 1.2s linear infinite}
+@keyframes netSpin{to{transform:rotate(360deg)}}
+@media(hover:hover){.netRound:hover,.netBtn:hover,.rankEntry:hover,.netTabs button:hover{filter:brightness(1.25)}}
+.netFoot,.netLinks,.netStatus,.backupRow,.netIdentity{display:flex;align-items:center;justify-content:space-between;gap:.72em;flex-wrap:wrap}
+.netFoot{margin-top:.95em}
+.netFoot>.gold,.netFoot>button:only-child{margin-left:auto}
+.netLinks{margin:.92em 0}
+.netLinks .netBtn{flex:auto;padding-inline:.75em}
+.netStatus{margin-top:1.12em;font-size:.95em}
+#syncNote{flex:1;min-width:10em;font-weight:700;color:#80f3ca}
+#syncNote[data-state=busy]{color:var(--gold)}
+#syncNote[data-state=error]{color:#ffaf97}
+.netAuth{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.28fr);gap:1.5em;min-width:0}
+.netPoster{position:relative;isolation:isolate;display:flex;align-items:end;min-height:23em;overflow:hidden;background:linear-gradient(0deg,#0b1833f0,transparent 76%),var(--spire0) 60% 48%/cover;border-radius:.7em;border:1px solid var(--edge);padding:1.2em}
+.netPoster .towerGlyph{color:var(--gold);height:3em;position:absolute;top:1.12em;left:1em;filter:drop-shadow(0 .15em .4em #142043)}
+.netPoster h3{font-size:1.9em;transform:skew(-7deg);letter-spacing:.075em;color:var(--gold);margin:.2em 0}
+.netPoster p{font-size:.97em;color:#ebf6ff;font-weight:600}
+#cloudForm{min-width:0}
+.netTabs{display:flex;gap:.2em;padding:.22em;background:var(--well);border-radius:.65em}
+.netTabs button{flex:1;color:#c6dfef;padding:.61em .94em;border-radius:.44em;white-space:nowrap}
+.netTabs button[aria-pressed=true]{background:linear-gradient(120deg,#237cce,#1657a2);color:#fff;box-shadow:inset 0 0 0 1px #6acbff77}
+.netSub,.privacy p{color:var(--muted);font-size:.91em;line-height:1.58;margin:.84em 0 .2em}
+.netSub strong{color:var(--gold)}
+.netField{display:block;font-weight:700;font-size:.94em;color:#d8edff;margin-top:.96em}
+.netField:first-child{margin-top:0}
+.netField>span{display:flex;position:relative;margin-top:.32em}
+.netField input,#rankPair{width:100%;min-width:0;color:white;background:#081932bd;border:1px solid #8fcaff6b;border-radius:.45em;outline:none;font:500 max(16px,1em)/1.36 Arial,"Microsoft YaHei",sans-serif;padding:.62em .77em;user-select:text;-webkit-user-select:text;touch-action:auto}
+.netField input:focus,#rankPair:focus{border-color:var(--aqua);box-shadow:0 0 0 2px #93eaff25}
+.netField input::placeholder{color:#90a8c6}
+.netField input[name=password],.netField input[name=next]{padding-right:3.25em}
+.netField button{position:absolute;inset:0 0 0 auto;width:3em;display:grid;place-items:center;color:#8acdf4}
+.netField button[aria-pressed=true]{color:#ffda72}
+.netCheck{display:flex;align-items:flex-start;gap:.65em;font-size:.93em;cursor:pointer;margin-top:1em}
+.netCheck input{accent-color:#32a7ff;flex:none;margin:.12em 0 0;width:1.42em;height:1.42em}
+.netCheck small,.backupRow small,.netIdentity small{display:block;color:var(--muted);margin-top:.08em;font-size:.91em}
+.privacy{color:#a3bedc;margin-top:.98em;font-size:.9em}
+.privacy summary{width:fit-content;cursor:pointer}
+.privacy p{font-size:1em;line-height:1.65}
+#cloudError{margin:.94em 0 0;padding:.72em;border-radius:.4em;background:#ffae7819;color:#ffc399;font-size:.93em;overflow-wrap:anywhere}
+#cloudError[data-ok=true]{background:#4dccbc16;color:#95f2d5}
+#rescueCode,.selectable{user-select:all;-webkit-user-select:all;touch-action:auto}
+#rescueCode{margin:1.16em 0;display:block;color:var(--gold);font:700 1.09em/1.65 Consolas,monospace;border:1px dashed #dcbe64ad;border-radius:.48em;overflow-wrap:anywhere;padding:.79em;background:var(--well)}
+.netIdentity{margin-bottom:1em}
+.netIdentity>div{flex:1;min-width:8em}
+.netIdentity h3{font-size:1.23em;overflow-wrap:anywhere}
+.netIdentity .aidFace{width:3.34em;height:3.34em;border-radius:50%}
+.netNumbers{padding:1em 1.12em;border:1px solid var(--edge);border-radius:.65em;background:linear-gradient(118deg,#28619a57,#24638324)}
+.netNumbers>div{display:flex;align-items:center;justify-content:space-between;gap:.42em;color:#fff}
+.netNumbers small{font-size:.82em;color:#8de1ff}
+.netNumbers p{font-size:.96em;margin:.55em 0 .32em}
+.netNumbers>span{font-size:.86em;color:var(--muted)}
+.netFoot+.netNumbers{margin-top:1.12em}
+.backupRow{padding:.82em 0;border-bottom:1px solid var(--edge)}
+.backupRow:last-child{border:0}
+/* Tower records */
+.leagueBar,.netMeta,.netPages,.kitSummary,.netCombination,.kitPilot,.kitArms>div,.kitButtons{display:flex;align-items:center;gap:.8em}
+.leagueBar .netTabs{flex:1.15}
+#rankPair{flex:1;min-width:10em;font-size:1em;color-scheme:dark;padding:.61em .82em}
+.netMeta,.kitSummary{justify-content:space-between;color:var(--gold);font-weight:700;margin:1.1em 0 .8em}
+.netMeta small,.netPages small,.kitPilot small,.kitSummary span,.kitArms small,.netCombination small{font-size:.87em;font-weight:500;color:var(--muted)}
+.netPages{justify-content:center;margin:.82em auto 0}
+.netLoading,.noScores{display:flex;align-items:center;justify-content:center;gap:.8em;min-height:12em;color:#c1dcf9}
+.noScores{flex-direction:column;min-height:18em;text-align:center;background:linear-gradient(#0e1d3eac,#0e1d3ef7),var(--spire0) 50% 48%/cover;border-radius:.85em;padding:1.65em 1em}
+.noScores .towerGlyph{height:4em;color:#ffe08d}
+.noScores h3{font-size:1.38em;color:white}
+.noScores p{font-size:.95em}
+#leagueMain[aria-busy=true]{opacity:.62}
+.rankEntry,.rankHint{width:100%;display:grid;grid-template-columns:2.35em 5.22em minmax(0,1fr) 6em 4.4em 6.5em 1.05em;align-items:center;gap:.64em;padding:.71em .72em;text-align:left}
+.rankHint{padding-block:.35em;color:#97b1ce}
+.rankHint>span{font-size:.83em;text-align:center}
+.rankHint>span:nth-child(2){grid-column:span 2;text-align:left}
+.rankHint>span:last-child{text-align:right}
+.netRows{display:grid;gap:.43em}
+.rankEntry{position:relative;background:#2d466775;border:1px solid transparent;border-radius:.65em;font-size:1em}
+.rankEntry .ico{width:1.08em;height:1.08em;color:#99b8dc}
+.rankEntry[data-pos="1"]{background:linear-gradient(111deg,#8a5d3057,#61466152);border-color:#fadd8e88}
+.rankEntry.mine{box-shadow:inset .22em 0 #7bdfed}
+.netPlace{font:800 italic 1.13em/1 var(--digit);text-align:center;color:#a9c4e0}
+.rankEntry[data-pos="1"] .netPlace{color:var(--gold);font-size:1.42em}
+.rankEntry[data-pos="2"] .netPlace{color:#e1eeff}
+.rankEntry[data-pos="3"] .netPlace{color:#ffb380}
+.netFaces,.netWear{display:flex;align-items:center;justify-content:center;gap:.27em}
+.netFace{display:block;flex:none;width:2.9em;height:3.04em;overflow:hidden;border-radius:.4em;position:relative;transform:skew(-5deg);border:1px solid #d4efff86;background:#17355d}
+.netFace+.netFace{margin-left:-.87em}
+.netFace img{position:absolute;top:calc(var(--top)*1.21 - 3%);left:var(--left);width:490%;max-width:none}
+.netName{min-width:0}
+.netName strong,.netName small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.netName strong{font-size:1.05em}
+.netName em{font-size:.72em;color:#86f3f2;font-style:normal}
+.netName small,.netScore small,.netStage>small{display:block;color:#a8c3e2;font-weight:500;font-size:.81em;margin-top:.24em}
+.netWear .armIcon{width:2.42em;border-radius:.33em}
+.netStage{text-align:center;white-space:nowrap}
+.netStage b{font-size:1.21em;color:#90e7ff;font-family:var(--digit)}
+.netStage b.starSeat{color:var(--gold);font-size:1.06em}
+.netScore{font-family:var(--digit);color:var(--gold);font-size:1.05em;text-align:right;white-space:nowrap}
+.netScore small{font-size:.77em}
+.kitSummary{margin:.06em 0 .92em;flex-wrap:wrap;font-size:.95em}
+.kitPilots,.kitArms{display:grid;grid-template-columns:1fr 1fr;gap:.85em}
+.kitPilot,.kitArms>div,.netCombination{padding:.8em;border:1px solid var(--edge);border-radius:.62em;background:#1d46615e}
+.kitPilot .netFace{width:4.1em;height:4.7em}
+.kitPilot b,.kitPilot span,.kitArms small,.netCombination small{display:block}
+.kitPilot b{font-size:1.1em}
+.kitPilot span{font-size:.87em;color:var(--aqua);font-weight:bold}
+.netCombination{margin-top:.72em;border-color:#eed8fc4d;background:linear-gradient(125deg,#583c6b71,#27245586)}
+.netCombination .skyIcon,.kitArms .armIcon{width:3em;border-radius:.42em}
+.netCombination b{color:#ffe3a4}
+.netCombination small,.kitArms small{margin-top:.12em}
+.kitTitle,.kitExtras h3{font-size:1em;margin:1.03em 0 .6em}
+.kitTitle small{font-size:.91em;color:var(--gold);margin-left:.55em}
+.kitArms>div{background:#11354d75}
+.kitArms span{font-weight:bold;font-size:.98em}
+.kitButtons{margin-top:1.1em}
+.kitButtons button{flex:1}
+.kitExtras>div{display:flex;flex-wrap:wrap;gap:.41em}
+.kitExtras span{font-size:.91em;border-radius:.32em;color:#cce8fc;padding:.33em .68em;background:#28466588}
+.kitExtras span b{color:#ddd9ff}
+.kitDetail summary,.kitDetail p b{color:#ffe396}
+.kitDetail p{margin:.56em 0 0}.kitDetail{margin-top:.67em}
+#flightStrip{position:absolute;z-index:5;bottom:max(3.2rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) skew(-5deg);display:flex;align-items:center;gap:.48em;font-size:clamp(12px,1.78rem,19px);color:white;background:#0b1839f4;border:1px solid #63c8ff90;border-radius:.55em;padding:.46em .6em;pointer-events:auto;white-space:nowrap;box-shadow:0 .55em 2em #06162c80}
+#flightStrip small{display:block;color:#a4dbff;font:700 .81em/1.28 var(--digit)}
+#flightStrip b{display:block;font-size:.93em;max-width:12em;text-overflow:ellipsis;overflow:hidden}
+#flightStrip button{min-height:2.62em;padding:.42em .77em;background:#34547b;border-radius:.38em}
+#flightStrip #flightTake{background:#ffdc70;color:#191c37}
+#battle.spectating #controls,#battle.spectating #pad{display:none!important}
+#box.flightEnd,#box.flightPause{width:75rem}
+#box.flightEnd p,#box.flightPause p{text-align:center;margin:1.3rem 0 2rem}
+@media(max-width:660px){
+ #cloudPanel{--base:14px;width:min(94vw,36em)}
+ .netPage{padding:1em}
+ .netHead{padding:.82em 1em;gap:.65em}
+ .netHead h2{font-size:1.36em}
+ .netAuth{display:block}
+ .netPoster{display:none}
+ .netBtn{padding-inline:.82em}
+ .netRound{width:2.65em;height:2.65em}
+ .netLinks{gap:.48em}
+ .netLinks .netBtn{font-size:.92em;padding-inline:.6em}
+ .leagueBar{gap:.44em;flex-wrap:wrap}
+ .leagueBar .netTabs button{padding:.68em}
+ #rankPair{min-width:8em;padding-inline:.46em;font-size:.96em}
+ .netMeta{font-size:.95em}
+ .rankEntry,.rankHint{grid-template-columns:1.79em 3.58em minmax(0,1fr) 2.83em 4.22em;gap:.44em;padding:.78em .48em}
+ .rankHint{padding-block:.22em}
+ .rankHint span:nth-child(3),.rankEntry>.ico,.netWear{display:none}
+ .netFace{width:2.28em;height:2.75em}
+ .netPlace,.rankEntry[data-pos="1"] .netPlace{font-size:.98em}
+ .netName strong{font-size:1em}
+ .netName small{white-space:normal;font-size:.79em}
+ .netScore{font-size:.95em}
+ .netScore small{white-space:normal;font-size:.79em}
+ .netStage b{font-size:1.05em}
+ .kitPilots,.kitArms{gap:.47em}
+ .kitPilot,.kitArms>div{display:block;padding:.64em .66em}
+ .kitPilot .netFace{float:right;width:3.15em;height:3.42em;margin:0 0 .42em .22em}
+ .kitPilot b{font-size:.97em;overflow-wrap:anywhere}
+ .kitPilot span{clear:both;display:block;font-size:.84em}
+ .kitArms .armIcon{width:2.45em;margin-bottom:.43em}
+ .kitArms span{display:block}
+ .kitArms small{font-size:.87em}
+ .kitButtons,.kitSummary{gap:.4em}
+ .kitButtons button{padding-inline:.5em}
+ .kitSummary{font-size:.89em}
+ .netNumbers{padding:.88em}
+ .netNumbers p{font-size:.92em}
+ .backupRow{font-size:.96em}
+ .netCheck small,.netSub{font-size:.94em}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #cloudPanel{--base:14px;max-height:94dvh}
+ .netHead{padding:.63em 1.12em}
+ .netHead h2{font-size:1.26em}
+ .netPage{padding:.88em 1.16em}
+ .netField{margin-top:.7em}
+ .netPoster{min-height:18em}
+ .kitPilot .netFace{width:3.2em;height:3.44em}
+ .kitPilot,.kitArms>div,.netCombination{padding:.58em}
+ .resultRank{font-size:2.18rem}
+ #flightStrip{font-size:12px;bottom:max(2rem,env(safe-area-inset-bottom))}
+ .openLeague{height:6.3rem;font-size:2.4rem;right:10rem}
+ .leagueLabel{font-size:2.1rem}
+}
+@media(max-aspect-ratio:1/1){
+ #flightStrip{top:21%;bottom:auto}
+ .openLeague{top:7.8rem;right:1.65rem;font-size:1.8rem}
+ .leagueLabel{font-size:1.66rem;text-align:left}
+}
+/* Keep the main battle and camp targets reachable on short phone screens. */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:560px){
+ #controls{transform:scale(1.32);right:max(6.6rem,env(safe-area-inset-right));bottom:max(7.6rem,env(safe-area-inset-bottom))}
+ #controls #joint,#controls #tag{width:9.3rem;bottom:14.5rem}
+ #controls #tag{right:.6rem}
+ #controls #joint{right:13.25rem}
+ #controls button span{font-size:1.78rem}
+ #topright button,#topright span{height:7.5rem;min-width:7.5rem}
+ #topright i{font-size:1.12em}
+ #box.spireLobby,#box.spireCamp{width:min(150rem,95vw);max-width:95vw}
+ .towerHero{padding:3.1rem 4.8rem 4.9rem;background-position:center 43%;min-height:34rem}
+ #box .towerHero h2{font-size:6.65rem;margin:1.12rem 0}
+ .towerHeader{font-size:1.86rem}
+ #box .towerHero p{font-size:2.36rem;line-height:1.42}
+ .towerRecords{margin-top:1.95rem}
+ .towerRecords small,.towerCrew small,.towerMemo span,.towerOpts label,.towerCrew span,.towerMemo small,.towerCrew button{font-size:2.21rem}
+ #box.spireLobby #close{width:6.5rem;height:6.5rem}
+ .openLeague{right:10.3rem}
+ .towerPanel{margin-inline:3.6rem;grid-template-columns:1fr 1fr;gap:1.25rem}
+ .towerActions>span{font-size:2.17rem;line-height:1.43;max-width:93rem}
+ #box .towerActions .towerGo{height:7.9rem;font-size:2.91rem;min-width:26.4rem}
+ .towerCrew strong,.towerMemo b{font-size:2.58rem}
+ .towerOpts select,.towerOpts input,.towerOpts button,.campHeadline button,.campFoot button,.shelfTabs button{min-height:6.58rem;font-size:2.24rem}
+ .towerOpts{padding:1.05rem 1.65rem 1.55rem}
+ .towerOpts input{padding-inline:1.1rem}
+ .campHead small,.campVitals,.packSummary,.campHeadline span,.campFoot small,.campMission>span,.spireOffer small,.spireOffer>span,.campVow small,.campRoads small,.tuneBar small{font-size:2.17rem}
+ .towerLine{margin:1.1rem 0 1rem}
+ .campHead h2{font-size:3.26rem}
+ .campMission{padding:1.34rem 2rem;margin:1.12rem 0}
+ #box .campMission h3{margin:.25rem 0 .44rem;font-size:3.1rem}
+ .campMission b,.campVow button,.campRoads button,.campHeadline>b,.tuneBar,#box .tuneBar .forgeBtn{font-size:2.46rem}
+ .campRoads button,.campVow button{padding:1rem 1.6rem}
+ #box .campFoot button.towerGo{height:7.2rem;font-size:2.69rem;min-width:21.5rem}
+ .campFoot{gap:1.58rem;padding-top:1.2rem}
+ .spireOffer{padding:1.7rem 1.24rem 1.35rem;gap:1.25rem;min-height:31rem}
+ .spireOffer .skyIcon,.spireSigil{height:8rem;width:8rem}
+ #box .spireOffer p,.towerItem p,.towerRules p,.shelfScroll>p{font-size:2.35rem}
+ #box .spireOffer h3{font-size:3rem}
+ #towerIndex{width:148rem}
+ .towerItem b,.towerRules b,.towerItem em,.shelfTabs button{font-size:2.32rem}
+ .netHead small{font-size:.73em}
+ .kitSummary{margin:.08em 0 .52em}
+ .kitTitle{margin:.65em 0 .38em}
+ .kitButtons{margin-top:.46em;padding:.2em 0}
+ #cloudPanel[data-view=record] .netHead{position:relative}
+ #cloudPanel[data-view=record] .netPage{display:grid;grid-template-columns:1fr 1fr;column-gap:.86em;align-items:center;padding-top:.58em}
+ #cloudPanel[data-view=record] .netPage>*{grid-column:1/-1;min-width:0}
+ #cloudPanel[data-view=record] .netCombination{grid-column:1;padding:.56em;margin-top:.6em}
+ #cloudPanel[data-view=record] .kitButtons{grid-column:2;grid-row:3;gap:.5em}
+ #cloudPanel[data-view=record] .kitButtons .netBtn{padding:.64em .4em;font-size:.96em;min-height:3.48em}
+ #cloudPanel[data-view=record] .kitButtons .netIcon{display:none}
+ #cloudPanel[data-view=record] .kitArms>div{gap:.6em}
+ #cloudPanel[data-view=record] .kitTitle{margin-top:.51em}
+ #cloudPanel[data-view=conflict] .netPage{display:grid;grid-template-columns:1fr 1fr;gap:.6em 1em}
+ #cloudPanel[data-view=conflict]{width:min(48em,94vw)}
+ #cloudPanel[data-view=conflict] p{grid-column:1/-1;margin-top:0}
+ #cloudPanel[data-view=conflict] .netNumbers{grid-row:2;margin:0;padding:.82em}
+ #cloudPanel[data-view=conflict] .netFoot{margin:0;gap:.22em}
+ #cloudPanel[data-view=conflict] .netBtn{font-size:.94em;padding:.42em .7em}
+ #cloudPanel[data-view=conflict] .netNumbers>div{flex-wrap:wrap}
+ #box.flightEnd,#box.flightPause{width:min(99rem,94vw)}
+ #box.flightEnd .act,#box.flightPause .act{min-height:7.55rem}
+ #box.flightEnd p,#box.flightPause p{font-size:2.5rem}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:348px){
+ #controls{transform:scale(1.45)}
+ #menu nav button{min-height:8.25rem}
+ #menu .logo strong{font-size:3.4rem}
+}
+@media(orientation:landscape) and (max-width:710px) and (max-height:550px){
+ #cloudPanel[data-view=record] .kitPilot,#cloudPanel[data-view=record] .kitArms>div{display:flex}
+ #cloudPanel[data-view=record] .kitArms .armIcon{margin-bottom:0}
+ #cloudPanel[data-view=record] .kitPilot .netFace{float:none;margin:0}
+}
+@media(orientation:landscape) and (max-width:600px){
+ #cloudPanel[data-view=conflict] .netFoot{flex-direction:column}
+ #cloudPanel[data-view=conflict] .netBtn{margin:0;width:100%}
+}
+
+/* Fit the sign-in form and empty board on a landscape phone. */
+@media(orientation:landscape) and (max-height:550px){
+ .netMeta{margin:.62em 0}
+ .noScores{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35em 1em;
+   text-align:left;min-height:6.6em;align-items:center;padding:.95em 1.22em}
+ .noScores .towerGlyph{grid-row:1/3;height:3em}
+ .noScores h3,.noScores p{grid-column:2}
+ .noScores h3{align-self:end;font-size:1.21em}
+ .noScores p{align-self:start}
+ .noScores .netBtn{grid-column:3;grid-row:1/3}
+ #cloudPanel:is([data-view=auth],[data-view=recover]){width:min(53em,94vw)}
+ .netAuth{display:block}
+ .netPoster{display:none}
+ .netAuth #cloudForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.57em 1.42em;align-items:center}
+ .netAuth .netField,.netAuth .netTabs{grid-column:1;margin-top:0}
+ .netAuth .netSub{grid-area:1/2;margin:0}
+ .netAuth .netCheck{grid-column:2;margin-top:0}
+ .netAuth .netCheck:has(#cloud-carry){grid-row:2}
+ .netAuth .netCheck:has(#cloud-share){grid-row:3}
+ .netAuth .netFoot{grid-area:3/2;margin:0}
+ .netAuth #cloudForm[data-mode=register] .netFoot{grid-row:4}
+ .netAuth .privacy{grid-column:1/-1;margin:.09em 0}
+ .netAuth .netField input{padding-block:.5em}
+ .netAuth .netField>span{margin:.15em 0 0}
+}
+@media(orientation:landscape) and (max-width:630px){
+ .noScores{grid-template-columns:minmax(0,1fr) auto}
+ .noScores .towerGlyph{display:none}
+ .noScores h3,.noScores p{grid-column:1}
+ .noScores .netBtn{grid-column:2}
+ .netAuth #cloudForm{gap:.6em .85em}
+ .netAuth .netBtn{padding-inline:.5em}
+}
+#cloudPanel.typingSmall{inset:var(--readingTop) 0 auto;margin:0 auto;max-height:var(--readingHeight);overscroll-behavior:contain}
+#cloudPanel.typingSmall .netHead{position:relative}
+#cloudPanel.typingSmall input{scroll-margin:8px}

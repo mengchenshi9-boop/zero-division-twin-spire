@@ -1,0 +1,19 @@
+{
+  "name": "zero-division-twin-spire",
+  "version": "8.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node build-web.cjs",
+    "dev": "npm run build && node web-tests/dev.cjs",
+    "test": "node --test --test-concurrency=1 web-tests/*.test.cjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  }
+}
